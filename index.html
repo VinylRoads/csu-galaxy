@@ -14,6 +14,8 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
 
+<link rel="yandex-tableau-widget" href="yandex-manifest.json">
+<meta name="theme-color" content="#020617">
 
 
 <style>
@@ -116,7 +118,6 @@ opacity:0; /* Прячем подсказку при клике */
 .planet {
     position: absolute;
     border-radius: 50%;
-    background-blend-mode: overlay;
     background-image:
         radial-gradient(circle at 30% 30%,rgba(255,255,255,.3),transparent 45%),
         radial-gradient(circle at 70% 60%,rgba(0,0,0,.4),transparent 65%);
@@ -136,8 +137,12 @@ opacity:0; /* Прячем подсказку при клике */
     cursor: pointer;
     pointer-events: auto;
     z-index: 10;
-    box-shadow: inset -8px -12px 18px rgba(0,0,0,.6), inset 6px 8px 14px rgba(255,255,255,.15), 0 0 12px rgba(255,210,120,.25), 0 0 35px rgba(255,140,40,.2), 0 0 80px rgba(255,80,30,.12);
-    
+    box-shadow: 
+    inset -6px -10px 14px rgba(0,0,0,.45),
+    inset 4px 6px 10px rgba(255,255,255,.12),
+    0 0 12px rgba(255,210,120,.25),
+    0 0 35px rgba(255,140,40,.2),
+    0 0 80px rgba(255,80,30,.12);
     /* улучшенное сглаживание шрифтов на ПК */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -155,49 +160,310 @@ box-shadow:
 
 .rock {
     background:
+        /* Ржавые пятна как марсианская пыль */
+        radial-gradient(circle at 25% 45%, rgba(180,80,30,0.4) 0%, transparent 15%),
+        radial-gradient(circle at 68% 72%, rgba(140,60,20,0.35) 0%, transparent 12%),
         /* Кратеры */
-        radial-gradient(circle at 20% 30%, rgba(0,0,0,0.5) 0%, transparent 12%),
-        radial-gradient(circle at 65% 60%, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.6) 10%, transparent 18%),
-        radial-gradient(circle at 80% 30%, rgba(0,0,0,0.4) 0%, transparent 10%),
+        radial-gradient(circle at 20% 30%, rgba(0,0,0,0.7) 0%, transparent 8%),
+        radial-gradient(circle at 65% 60%, rgba(0,0,0,0.65) 0%, transparent 10%),
+        radial-gradient(circle at 80% 28%, rgba(0,0,0,0.55) 0%, transparent 7%),
+        /* Тонкие разломы */
+        linear-gradient(35deg, transparent 42%, rgba(0,0,0,0.4) 43%, transparent 44%),
+        linear-gradient(-60deg, transparent 55%, rgba(0,0,0,0.35) 56%, transparent 57%),
+        linear-gradient(15deg, transparent 70%, rgba(0,0,0,0.3) 71%, transparent 72%),
         /* Основная поверхность */
         radial-gradient(circle at 30% 25%, #d6d3d1 0%, #78716c 40%, #292524 75%, #0a0a0a 100%);
 }
 
 .ice {
     background:
-        /* Ледяные трещины и блики */
-        linear-gradient(60deg, transparent 30%, rgba(255,255,255,0.4) 32%, transparent 34%),
-        linear-gradient(-45deg, transparent 50%, rgba(255,255,255,0.2) 52%, transparent 54%),
-        /* Основная поверхность */
+        /* Свечение из трещин */
+        linear-gradient(60deg, transparent 28%, rgba(180,240,255,0.6) 30%, rgba(255,255,255,0.9) 31%, transparent 33%),
+        linear-gradient(-45deg, transparent 48%, rgba(200,240,255,0.5) 50%, transparent 52%),
+        linear-gradient(120deg, transparent 62%, rgba(180,230,255,0.4) 64%, transparent 66%),
+        /* Крупные кристаллы */
+        radial-gradient(ellipse at 25% 30%, rgba(255,255,255,0.55) 0%, transparent 10%),
+        radial-gradient(ellipse at 68% 55%, rgba(220,245,255,0.45) 0%, transparent 12%),
+        radial-gradient(ellipse at 42% 72%, rgba(200,235,255,0.35) 0%, transparent 9%),
+        /* Основа */
         radial-gradient(circle at 35% 25%, #e0f2fe 0%, #7dd3fc 35%, #0284c7 70%, #020617 100%);
 }
 
 .gas {
     background:
-        /* Гигантский шторм (как на Юпитере) */
-        radial-gradient(ellipse at 40% 50%, rgba(234, 88, 12, 0.6) 0%, transparent 20%),
-        /* Атмосферные полосы */
+        radial-gradient(ellipse at 40% 50%, rgba(234, 88, 12, 0.7) 0%, transparent 22%),
+        radial-gradient(ellipse at 62% 68%, rgba(255,200,60,0.35) 0%, transparent 20%),
         repeating-linear-gradient(
             185deg,
             rgba(0,0,0,0) 0%,
-            rgba(0,0,0,0.1) 8%,
-            rgba(0,0,0,0.15) 10%,
-            rgba(255,255,255,0.1) 15%,
-            rgba(255,255,255,0) 20%
+            rgba(0,0,0,0.12) 6%,
+            rgba(0,0,0,0.18) 9%,
+            rgba(255,255,255,0.14) 13%,
+            rgba(255,255,255,0) 18%
         ),
-        /* Основная поверхность */
+        repeating-linear-gradient(
+            170deg,
+            rgba(255,255,255,0.05) 0%,
+            transparent 4%,
+            transparent 8%,
+            rgba(0,0,0,0.08) 12%
+        ),
         radial-gradient(circle at 30% 25%, #fde047 0%, #f97316 45%, #9a3412 75%, #2a0a00 100%);
+}
+
+.ocean {
+    background:
+        /* Блики от солнца на воде */
+        radial-gradient(ellipse at 62% 30%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.2) 6%, transparent 14%),
+        radial-gradient(ellipse at 72% 40%, rgba(255,255,255,0.4) 0%, transparent 8%),
+        /* Водоворот в центре */
+        repeating-conic-gradient(
+            from 0deg at 50% 55%,
+            rgba(255,255,255,0.06) 0deg,
+            transparent 15deg,
+            transparent 30deg,
+            rgba(255,255,255,0.04) 45deg,
+            transparent 60deg
+        ),
+        /* Волны */
+        repeating-linear-gradient(
+            -15deg,
+            rgba(255,255,255,0.1) 0%,
+            transparent 3%,
+            transparent 6%,
+            rgba(255,255,255,0.06) 9%
+        ),
+        /* Глубины */
+        radial-gradient(circle at 35% 25%, #67e8f9 0%, #0891b2 35%, #0c4a6e 65%, #082f49 90%);
+}
+
+.desert {
+    background:
+        radial-gradient(ellipse at 70% 65%, rgba(120,53,15,0.55) 0%, transparent 30%),
+        radial-gradient(ellipse at 25% 40%, rgba(180,90,20,0.35) 0%, transparent 25%),
+        repeating-linear-gradient(
+            100deg,
+            rgba(0,0,0,0.08) 0%,
+            transparent 4%,
+            transparent 8%,
+            rgba(255,255,255,0.06) 12%
+        ),
+        repeating-linear-gradient(
+            80deg,
+            rgba(0,0,0,0.06) 0%,
+            transparent 3%,
+            transparent 7%
+        ),
+        radial-gradient(circle at 30% 25%, #fde68a 0%, #f59e0b 45%, #92400e 75%, #431407 100%);
+}
+
+.storm {
+    background:
+        radial-gradient(ellipse at 55% 45%, rgba(220,38,38,0.35) 0%, transparent 18%),
+        radial-gradient(ellipse at 30% 60%, rgba(59,130,246,0.3) 0%, transparent 20%),
+        repeating-linear-gradient(
+            165deg,
+            rgba(0,0,0,0) 0%,
+            rgba(0,0,0,0.15) 10%,
+            rgba(255,255,255,0.08) 18%,
+            rgba(0,0,0,0.1) 26%
+        ),
+        radial-gradient(circle at 30% 25%, #cbd5e1 0%, #64748b 45%, #334155 75%, #0f172a 100%);
+}
+
+.sapphire {
+    background:
+        /* Главная белая искра — очень яркая, крупная */
+        radial-gradient(circle at 30% 22%, #ffffff 0%, rgba(255,255,255,0.9) 5%, rgba(200,220,255,0.5) 12%, transparent 26%),
+        
+        /* Вторичная яркая искра чуть ниже */
+        radial-gradient(circle at 44% 36%, rgba(220,230,255,0.9) 0%, rgba(180,200,255,0.4) 8%, transparent 18%),
+        
+        /* Кристаллические грани — светлые полосы (широкие) */
+        linear-gradient(35deg, transparent 32%, rgba(200,220,255,0.55) 36%, transparent 40%),
+        linear-gradient(-25deg, transparent 48%, rgba(255,255,255,0.4) 52%, transparent 56%),
+        linear-gradient(115deg, transparent 22%, rgba(150,180,255,0.5) 26%, transparent 30%),
+        
+        /* Глубокая тёмная каверна снизу-справа */
+        radial-gradient(ellipse at 74% 80%, rgba(0,0,20,0.9) 0%, rgba(10,5,40,0.6) 25%, transparent 55%),
+        
+        /* Мягкое свечение ядра */
+        radial-gradient(ellipse at 48% 45%, rgba(99,102,241,0.5) 0%, transparent 50%),
+        
+        /* Основной объём */
+        radial-gradient(circle at 30% 25%, 
+            #e0e7ff 0%, 
+            #a5b4fc 18%, 
+            #4f46e5 45%, 
+            #1e1b4b 78%, 
+            #060418 100%);
+}
+
+.aurora {
+    background:
+        radial-gradient(ellipse at 40% 30%, rgba(52,211,153,0.5) 0%, transparent 30%),
+        radial-gradient(ellipse at 65% 70%, rgba(244,114,182,0.4) 0%, transparent 30%),
+        repeating-linear-gradient(
+            75deg,
+            rgba(255,255,255,0.08) 0%,
+            transparent 5%,
+            transparent 10%,
+            rgba(56,189,248,0.1) 15%
+        ),
+        radial-gradient(circle at 30% 25%, #a5f3fc 0%, #22d3ee 40%, #0e7490 75%, #083344 100%);
 }
 
 .lava {
     background:
-        /* Пульсирующие очаги магмы */
-        radial-gradient(circle at 30% 60%, rgba(253, 224, 71, 0.8) 0%, transparent 15%),
-        /* Разломы */
-        linear-gradient(45deg, transparent 20%, rgba(253, 224, 71, 0.5) 22%, rgba(239, 68, 68, 0.8) 24%, transparent 26%),
-        /* Основная поверхность */
-        radial-gradient(circle at 30% 25%, #ef4444 0%, #991b1b 40%, #450a0a 75%, #000 100%);
+        /* Яркие очаги магмы — раскалённые точки */
+        radial-gradient(circle at 28% 58%, rgba(255,250,180,1) 0%, rgba(253,224,71,0.8) 4%, rgba(239,68,68,0.4) 10%, transparent 18%),
+        radial-gradient(circle at 68% 40%, rgba(255,240,150,0.95) 0%, rgba(251,146,60,0.6) 5%, transparent 14%),
+        radial-gradient(circle at 50% 78%, rgba(255,220,120,0.8) 0%, transparent 12%),
+        radial-gradient(circle at 78% 68%, rgba(253,224,71,0.7) 0%, transparent 10%),
+        /* Сеть светящихся трещин */
+        linear-gradient(45deg, transparent 18%, rgba(253,224,71,0.7) 20%, rgba(239,68,68,0.9) 21%, rgba(253,224,71,0.7) 22%, transparent 24%),
+        linear-gradient(-30deg, transparent 42%, rgba(253,224,71,0.5) 44%, rgba(239,68,68,0.7) 45%, transparent 47%),
+        linear-gradient(80deg, transparent 62%, rgba(255,200,80,0.5) 64%, transparent 66%),
+        /* Тёмная основа */
+        radial-gradient(circle at 30% 25%, #7f1d1d 0%, #450a0a 40%, #1a0000 75%, #000 100%);
 }
+
+.nebula {
+    background:
+        radial-gradient(ellipse at 30% 40%, rgba(244,114,182,0.5) 0%, transparent 30%),
+        radial-gradient(ellipse at 70% 60%, rgba(139,92,246,0.5) 0%, transparent 30%),
+        radial-gradient(ellipse at 50% 80%, rgba(59,130,246,0.3) 0%, transparent 25%),
+        radial-gradient(circle at 30% 25%, #fbcfe8 0%, #c084fc 40%, #6b21a8 75%, #2e1065 100%);
+}
+
+.gold {
+    background:
+        /* Резкий металлический блик */
+        linear-gradient(135deg,
+            transparent 20%,
+            rgba(255,250,220,0.7) 24%,
+            rgba(255,255,255,0.95) 26%,
+            rgba(255,250,220,0.7) 28%,
+            transparent 32%),
+        /* Вторичный блик */
+        linear-gradient(120deg,
+            transparent 55%,
+            rgba(255,240,180,0.5) 58%,
+            transparent 62%),
+        /* Глубокие тени в бороздах */
+        linear-gradient(45deg,
+            transparent 0%,
+            transparent 40%,
+            rgba(0,0,0,0.4) 45%,
+            transparent 50%,
+            transparent 100%),
+        repeating-linear-gradient(
+            42deg,
+            rgba(0,0,0,0.08) 0%,
+            transparent 2%,
+            transparent 5%,
+            rgba(255,255,255,0.12) 8%
+        ),
+        /* Основная поверхность */
+        radial-gradient(circle at 30% 25%, #fef3c7 0%, #fbbf24 35%, #b45309 72%, #451a03 100%);
+}
+
+.emerald {
+    background:
+        /* Яркая искра-блик в верхней части */
+        radial-gradient(circle at 32% 22%, rgba(255,255,255,0.9) 0%, rgba(200,255,220,0.4) 6%, transparent 18%),
+        
+        /* Вторичный внутренний блик */
+        radial-gradient(circle at 45% 38%, rgba(180,255,220,0.6) 0%, transparent 10%),
+        
+        /* Кристаллические грани — диагональные светлые полосы */
+        linear-gradient(35deg, transparent 38%, rgba(180,255,210,0.35) 40%, transparent 42%),
+        linear-gradient(-25deg, transparent 55%, rgba(255,255,255,0.25) 57%, transparent 59%),
+        linear-gradient(115deg, transparent 28%, rgba(120,240,180,0.3) 30%, transparent 32%),
+        
+        /* Тёмная каверна снизу-справа — глубина */
+        radial-gradient(ellipse at 72% 78%, rgba(0,30,15,0.75) 0%, transparent 45%),
+        
+        /* Мягкое свечение ядра */
+        radial-gradient(ellipse at 50% 45%, rgba(52,211,153,0.4) 0%, transparent 35%),
+        
+        /* Основная поверхность — многослойный зелёный */
+        radial-gradient(circle at 30% 25%, 
+            #a7f3d0 0%, 
+            #34d399 18%, 
+            #059669 45%, 
+            #064e3b 72%, 
+            #022c22 100%);
+    
+    /* Внутреннее свечение изумруда */
+    box-shadow: 
+        inset 0 0 20px rgba(110,231,183,0.35),
+        inset -8px -12px 20px rgba(0,0,0,0.6),
+        0 0 12px rgba(255,210,120,.25),
+        0 0 35px rgba(255,140,40,.2),
+        0 0 80px rgba(255,80,30,.12);
+}
+
+.shadow {
+    background:
+        /* Тонкая сеть светящихся линий — как ночные города сверху */
+        repeating-linear-gradient(
+            110deg,
+            transparent 0%,
+            transparent 12%,
+            rgba(96,165,250,0.35) 13%,
+            transparent 14%,
+            transparent 26%
+        ),
+        repeating-linear-gradient(
+            25deg,
+            transparent 0%,
+            transparent 18%,
+            rgba(139,92,246,0.3) 19%,
+            transparent 20%,
+            transparent 36%
+        ),
+        /* Яркие точки-города */
+        radial-gradient(circle at 35% 40%, rgba(147,197,253,0.9) 0%, transparent 3%),
+        radial-gradient(circle at 62% 32%, rgba(196,181,253,0.8) 0%, transparent 2.5%),
+        radial-gradient(circle at 48% 62%, rgba(147,197,253,0.75) 0%, transparent 3%),
+        radial-gradient(circle at 70% 70%, rgba(196,181,253,0.7) 0%, transparent 2%),
+        radial-gradient(circle at 25% 72%, rgba(147,197,253,0.65) 0%, transparent 2.5%),
+        /* Мягкое облачное свечение */
+        radial-gradient(ellipse at 40% 50%, rgba(59,130,246,0.2) 0%, transparent 40%),
+        /* Основа */
+        radial-gradient(circle at 30% 25%, #475569 0%, #1e293b 40%, #020617 75%, #000 100%);
+}
+
+.plasma {
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,1) 0%, rgba(200,220,255,0.85) 8%, rgba(147,197,253,0.4) 20%, transparent 40%),
+        repeating-radial-gradient(
+            circle at 50% 50%,
+            rgba(255,255,255,0.18) 0px,
+            transparent 6px,
+            transparent 14px,
+            rgba(96,165,250,0.18) 22px
+        ),
+        radial-gradient(circle at 50% 50%, rgba(96,165,250,0.5) 0%, transparent 60%),
+        radial-gradient(circle at 30% 25%, #dbeafe 0%, #3b82f6 40%, #1e40af 75%, #0c1445 100%);
+}
+
+.magma {
+    background:
+        radial-gradient(circle at 25% 30%, rgba(254,215,170,0.9) 0%, transparent 12%),
+        radial-gradient(circle at 70% 55%, rgba(253,224,71,0.7) 0%, transparent 15%),
+        repeating-linear-gradient(
+            -30deg,
+            rgba(0,0,0,0) 0%,
+            rgba(239,68,68,0.6) 2%,
+            rgba(0,0,0,0) 4%,
+            rgba(0,0,0,0.4) 8%,
+            rgba(0,0,0,0) 12%
+        ),
+        radial-gradient(circle at 30% 25%, #7f1d1d 0%, #450a0a 40%, #1a0000 75%, #000 100%);
+}
+
 
 /* === Анимации вращения и переливов === */
 @keyframes rockSpin {
@@ -251,7 +517,6 @@ z-index:-1; /* Прячем диск ЗА черную дыру, чтобы те
 
 .highlight{
 
-scale:1.35;
 z-index:100 !important; /* Искомая планета гарантированно поверх остальных! */
 
 box-shadow:
@@ -332,6 +597,135 @@ opacity:.7;
 filter:blur(6px);
 }
 
+}
+
+/* === ВИДЖЕТ ЧЁТНОСТИ НЕДЕЛИ === */
+#week-badge {
+    position: fixed;
+    top: 78px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 14px;
+    border-radius: 18px;
+    width: max-content;
+    white-space: nowrap; /* всегда в одну строку, даже при крупном шрифте телефона */
+    font-family: 'Orbitron', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    z-index: 99;
+    transition: all 0.4s ease;
+    pointer-events: auto;
+    user-select: none;
+	touch-action: manipulation;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+	-webkit-tap-highlight-color: transparent;  /* убирает серую подсветку */
+    -webkit-touch-callout: none;                /* убирает меню при долгом тапе на iOS */
+    outline: none;                              /* убирает рамку фокуса */
+}
+
+/* === НЕОНОВОЕ СВЕЧЕНИЕ ПРИ HOVER / TAP === */
+#week-badge.neon {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateX(-50%) scale(1.05);
+    animation: neonPulse 1.4s ease-in-out infinite;
+}
+
+/* Цвет неона для нечётной (синий) */
+#week-badge.odd.neon {
+    color: rgba(147, 197, 253, 1);
+    border-color: rgba(96, 165, 250, 0.6);
+    box-shadow: 
+        0 0 8px rgba(96, 165, 250, 0.8),
+        0 0 20px rgba(59, 130, 246, 0.6),
+        0 0 35px rgba(37, 99, 235, 0.4),
+        0 2px 10px rgba(0, 0, 0, 0.3);
+    text-shadow: 
+        0 0 6px rgba(147, 197, 253, 1),
+        0 0 14px rgba(96, 165, 250, 0.8),
+        0 0 24px rgba(59, 130, 246, 0.5);
+}
+
+/* Цвет неона для чётной (оранжевый) */
+#week-badge.even.neon {
+    color: rgba(253, 186, 116, 1);
+    border-color: rgba(251, 146, 60, 0.6);
+    box-shadow: 
+        0 0 8px rgba(251, 146, 60, 0.8),
+        0 0 20px rgba(249, 115, 22, 0.6),
+        0 0 35px rgba(234, 88, 12, 0.4),
+        0 2px 10px rgba(0, 0, 0, 0.3);
+    text-shadow: 
+        0 0 6px rgba(253, 186, 116, 1),
+        0 0 14px rgba(251, 146, 60, 0.8),
+        0 0 24px rgba(249, 115, 22, 0.5);
+}
+
+/* Цвет неона для каникул (серо-белый) */
+#week-badge.vacation.neon {
+    color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(200, 200, 200, 0.5);
+    box-shadow: 
+        0 0 8px rgba(255, 255, 255, 0.6),
+        0 0 20px rgba(200, 200, 200, 0.4),
+        0 2px 10px rgba(0, 0, 0, 0.3);
+    text-shadow: 
+        0 0 6px rgba(255, 255, 255, 0.9),
+        0 0 14px rgba(200, 200, 200, 0.6);
+}
+
+/* Плавное мерцание яркости */
+@keyframes neonPulse {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.25);
+    }
+}
+
+/* Нечётная — синий */
+#week-badge.odd {
+    color: rgba(96, 165, 250, 0.75);
+    border-color: rgba(59, 130, 246, 0.25);
+    text-shadow: 0 0 8px rgba(59, 130, 246, 0.35);
+}
+
+/* Чётная — оранжевый */
+#week-badge.even {
+    color: rgba(251, 146, 60, 0.75);
+    border-color: rgba(249, 115, 22, 0.25);
+    text-shadow: 0 0 8px rgba(249, 115, 22, 0.35);
+}
+
+/* Каникулы */
+#week-badge.vacation {
+    color: rgba(255, 255, 255, 0.25);
+    border-color: rgba(200, 200, 200, 0.1);
+    text-shadow: none;
+}
+
+.week-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.week-dates {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.55;
+    margin-top: 2px;
+    text-transform: none;
 }
 
 
@@ -431,7 +825,18 @@ stroke:rgba(255,255,255,.12);
 stroke-width:1;
 stroke-dasharray:2 6;
 opacity:.6;
-animation: orbitFlow 3s linear infinite; /* Запускаем поток */
+/* Анимация отключена — пунктиры статичны */
+}
+
+#stars-far,
+#stars-mid,
+#stars-near {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100%;
+    pointer-events: none;
 }
 
 #dust{
@@ -486,6 +891,24 @@ filter:blur(60px);
     margin: 0 6px;
 }
 
+.update-date {
+    font-size: clamp(6px, 1.2vw, 8px); 
+    color: rgba(255, 255, 255, 0.35); 
+    font-family: 'Orbitron', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 1.5px; 
+    text-transform: uppercase;
+    margin-top: 10px;
+    text-shadow: 0 0 8px rgba(255, 210, 120, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* При наведении дата будет слегка "вспыхивать" */
+#signature:hover .update-date {
+    color: rgba(255, 210, 120, 0.9);
+    text-shadow: 0 0 12px rgba(255, 210, 120, 0.8);
+}
+
 #signature .author {
     font-weight: bold;
     /* Тот самый градиент в золотисто-оранжевых тонах */
@@ -513,6 +936,223 @@ filter:blur(60px);
     }
 }
 
+/* === ШАТТЛ «ДОКУМЕНТЫ» === */
+#docs-shuttle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 37px;
+    height: 37px;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 11;
+    will-change: transform;
+    display: none;  /* показывается только в режиме directions */
+    -webkit-tap-highlight-color: transparent;
+}
+
+#docs-shuttle svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(200, 220, 255, 0.7))
+            drop-shadow(0 0 22px rgba(120, 170, 255, 0.4));
+    transition: filter 0.2s ease;
+}
+
+#docs-shuttle:hover svg {
+    filter: drop-shadow(0 0 14px rgba(255, 220, 150, 1))
+            drop-shadow(0 0 35px rgba(255, 180, 80, 0.6));
+}
+
+.shuttle-flame {
+    position: absolute;
+    left: 50%;
+    top: 82%;
+    width: 12px;
+    height: 20px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at top,
+        rgba(255,255,255,1) 0%,
+        rgba(255,230,150,1) 25%,
+        rgba(255,140,60,0.85) 55%,
+        rgba(239,68,68,0.4) 80%,
+        transparent 100%);
+    border-radius: 50% 50% 40% 40%;
+    filter: blur(0.6px);
+    animation: shuttleFlame 0.15s infinite alternate;
+    pointer-events: none;
+}
+
+.shuttle-label {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 4px);
+    transform: translateX(-50%) rotate(calc(-1 * var(--shuttle-rot, 0deg)));
+    color: #e2e8f0;
+    font-family: 'Orbitron', 'Manrope', Arial, sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow:
+        0 1px 3px rgba(0,0,0,1),
+        0 0 8px rgba(0,0,0,0.8),
+        0 0 12px rgba(120, 170, 255, 0.4);
+    pointer-events: none;
+}
+
+@keyframes shuttleFlame {
+    from { opacity: 0.75; height: 16px; }
+    to   { opacity: 1;    height: 24px; }
+}
+
+/* === ОКНО ФАЙЛОВ (НОВЫЙ ДИЗАЙН) === */
+#files {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(17, 24, 39, 0.55);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    width: min(420px, 90vw);
+    display: none;
+    opacity: 0;
+    z-index: 200;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: auto;
+}
+
+#files.show {
+    display: block !important;
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(0) !important;
+}
+
+#files .file-title {
+    font-family: 'Orbitron', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+#files .file-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin: 4px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #93c5fd;
+    background: rgba(255, 255, 255, 0.03);
+    transition: background 0.2s ease, color 0.2s ease;
+    border: 1px solid transparent;
+}
+
+#files .file-item:hover {
+    background: rgba(59, 130, 246, 0.15);
+    color: #fff;
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+#files .file-icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: #60a5fa;
+}
+
+#files .file-name {
+    flex-grow: 1;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+#files .file-close {
+    text-align: center;
+    margin-top: 12px;
+    padding: 10px;
+    color: #94a3b8;
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#files .file-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+/* === ПАДАЮЩАЯ ЗВЕЗДА === */
+.shooting-star {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 
+        0 0 6px 2px rgba(255,255,255,0.95),
+        0 0 14px 4px rgba(180,220,255,0.6),
+        0 0 24px 8px rgba(120,180,255,0.35);
+    pointer-events: none;
+    z-index: 20;
+    will-change: transform, opacity;
+}
+
+.shooting-star::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 140px;
+    height: 2px;
+    background: linear-gradient(to left,
+    rgba(255,255,255,0.75) 0%,
+    rgba(200,225,255,0.35) 35%,
+    rgba(150,200,255,0.1) 70%,
+    transparent 100%);
+    /* Вращаем хвост вокруг точки, где он соединяется со звездой */
+    transform-origin: 100% 50%;
+    transform: translateY(-50%) rotate(var(--angle-deg, 130deg));
+    border-radius: 2px;
+    filter: blur(0.6px);
+}
+
+@keyframes shootingStarFly {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--sx), var(--sy));
+        opacity: 0;
+    }
+}
+
 /* === ЭФФЕКТ ГИПЕРПРЫЖКА === */
 #hyperspace-flash {
     position: fixed;
@@ -530,6 +1170,242 @@ filter:blur(60px);
     opacity: 1 !important;
     transition: opacity 0.1s ease-out;
 }
+
+/* === УНИВЕРСАЛЬНЫЙ ЭКО-РЕЖИМ (Safari, Яндекс, Слабые смартфоны) === */
+
+/* 1. Отключаем тяжелое размытие на облаках пыли */
+body.eco-mode .dust-cloud {
+    filter: none !important; 
+    opacity: 0.15; /* Пыль становится легкой дымкой без нагрузки на видеокарту */
+}
+
+/* 2. Упрощаем свечение центрального солнца */
+body.eco-mode #distant-sun {
+    animation: none !important; 
+    box-shadow: 0 0 20px #ffe8a3, 0 0 60px rgba(255,160,40,.65); 
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #files { background: rgba(17, 24, 39, 0.92); }
+}
+
+/* Планеты — отдельными слоями: двигаются без перерисовки теней каждый кадр */
+.planet { will-change: transform; }
+
+/* Чёткая копия планеты для приближения. До масштаба 1 её не видно совсем, дальше она плавно
+   проявляется поверх обычной. Слои при этом не пересоздаются, поэтому планеты не мерцают */
+.planet-hd {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 200%;
+    height: 200%;
+    zoom: 2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%) scale(0.5) rotate(0.02deg);
+    opacity: var(--hd-opacity, 0);
+    pointer-events: none;
+    will-change: transform, opacity;
+    box-shadow: inset -6px -10px 14px rgba(0,0,0,.45), inset 4px 6px 10px rgba(255,255,255,.12);
+}
+.planet-hd::before { content: attr(data-name); }
+.planet-hd.emerald { box-shadow: inset 0 0 20px rgba(110,231,183,0.35), inset -8px -12px 20px rgba(0,0,0,0.6); }
+.planet-hd.hd-flat, .planet:hover > .planet-hd, .highlight > .planet-hd { box-shadow: none; }
+
+/* === НОВОЕ СОЛНЦЕ === */
+body.new-sun .planet.sun-core, body.new-sun .planet-hd.hd-sun, body.new-sun #distant-sun {
+    background: var(--sun-tex) center / 100% 100% no-repeat !important;
+}
+body.new-sun .planet.sun-core { color: rgba(60, 18, 0, 0.78) !important; }
+#sun-corona {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 330px;
+    height: 330px;
+    margin: -165px 0 0 -165px;
+    z-index: 4;
+    pointer-events: none;
+    background: var(--corona-tex) center / 100% 100% no-repeat;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    will-change: transform;
+    animation: coronaTurn 260s linear infinite;
+}
+body.new-sun #sun-corona.on { opacity: 0.85; }
+@keyframes coronaTurn { to { transform: rotate(360deg); } }
+
+/* === НОВАЯ ЧЁРНАЯ ДЫРА === */
+body.new-hole .planet.blackhole {
+    background: none !important;
+    border-color: transparent;
+    box-shadow: 0 0 45px rgba(255,120,40,.35), 0 0 110px rgba(255,70,20,.28) !important;
+}
+body.new-hole .planet.blackhole::before,
+body.new-hole .hole-breath,
+body.new-hole .planet-hd.hd-hole::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 300%;
+    height: 300%;
+    transform: translate(-50%, -50%);
+    border-radius: 0;
+    background: var(--hole-tex) center / 100% 100% no-repeat;
+    filter: none;
+    animation: none;
+    z-index: -1;
+    pointer-events: none;
+}
+/* пульсация диска и сияния, 4 секунды, как у прежней дыры: меняется только прозрачность */
+.hole-breath { display: none; }
+body.new-hole .hole-breath {
+    display: block;
+    z-index: auto;
+    background-image: var(--hole-glow);
+    animation: holeBreath 4s ease-in-out infinite;
+    will-change: opacity;
+}
+@keyframes holeBreath { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+/* === НОВЫЙ ШАТТЛ === */
+.ship-new, .ship-trail { display: none; }
+body.new-ship #docs-shuttle { width: 46px; height: 46px; }
+body.new-ship #docs-shuttle > svg:not(.ship-new), body.new-ship .shuttle-flame { display: none; }
+body.new-ship #docs-shuttle .ship-new {
+    display: block;
+    position: relative;
+    filter: drop-shadow(0 0 7px rgba(150, 195, 255, 0.55));
+}
+body.new-ship #docs-shuttle:hover .ship-new { filter: drop-shadow(0 0 10px rgba(255, 215, 140, 0.95)); }
+body.new-ship .ship-trail {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 80%;
+    width: 16px;
+    height: 78px;
+    margin-left: -8px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse 50% 100% at 50% 0%,
+        rgba(255,255,255,.95) 0%, rgba(150,215,255,.75) 14%, rgba(80,150,255,.38) 40%, rgba(70,110,255,.12) 70%, transparent 100%);
+    transform-origin: 50% 0;
+    animation: trailBreath 1.6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes trailBreath { from { opacity: .75; transform: scaleY(.88); } to { opacity: 1; transform: scaleY(1.06); } }
+/* подпись всегда ровно под кораблём */
+body.new-ship .shuttle-label {
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(calc(-1 * var(--shuttle-rot, 0deg))) translateY(35px);
+}
+
+/* === СВЕТ ОТ СОЛНЦА: поверхность факультета вращается, подпись нет === */
+.planet.lit { background: none; box-shadow: 0 0 12px rgba(255,210,120,.25), 0 0 35px rgba(255,140,40,.2), 0 0 80px rgba(255,80,30,.12); }
+.planet.lit:hover { box-shadow: 0 0 14px rgba(255,255,255,.4), 0 0 25px rgba(59,130,246,.35); }
+.planet-skin {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform;
+    box-shadow: inset -6px -10px 14px rgba(0,0,0,.45), inset 4px 6px 10px rgba(255,255,255,.12);
+}
+.planet-skin.emerald { box-shadow: inset 0 0 20px rgba(110,231,183,0.35), inset -8px -12px 20px rgba(0,0,0,0.6); }
+
+/* === ВОЛНА У НАЙДЕННОЙ ГРУППЫ === */
+.found-wave {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 170px;
+    height: 170px;
+    margin: -85px 0 0 -85px;
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    background: radial-gradient(closest-side, transparent 66%, rgba(255,214,140,.15) 76%, rgba(255,232,185,.95) 90%, rgba(255,190,100,.3) 96%, transparent 100%);
+}
+
+/* === ТУМАННОСТЬ === */
+#nebula {
+    position: fixed;
+    inset: -40px;
+    pointer-events: none;
+    background: var(--nebula-tex) center / cover no-repeat;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+    will-change: transform, opacity;
+}
+
+/* === ОРБИТА ПОД КУРСОРОМ === */
+.orbit { transition: stroke .35s ease, opacity .35s ease; }
+.orbit.lit { stroke: rgba(255, 214, 140, .85); opacity: 1; }
+
+/* === КОМЕТА === */
+.comet {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 48px;
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transform-origin: 250px 24px; /* голова кометы */
+    background: center / 100% 100% no-repeat;
+}
+
+/* === НОВЫЙ ГОД === */
+.snow {
+    position: fixed;
+    left: 0;
+    top: -420px;
+    width: 100vw;
+    height: calc(100% + 420px);
+    z-index: 12;
+    pointer-events: none;
+    will-change: transform;
+    background-repeat: repeat;
+    animation: snowFall linear infinite;
+}
+@keyframes snowFall {
+    0%   { transform: translate3d(0, 0, 0); }
+    25%  { transform: translate3d(9px, 105px, 0); }
+    50%  { transform: translate3d(0, 210px, 0); }
+    75%  { transform: translate3d(-9px, 315px, 0); }
+    100% { transform: translate3d(0, 420px, 0); }
+}
+.garland {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 3;
+    pointer-events: none;
+    will-change: opacity;
+    animation: garlandBlink 3.2s ease-in-out infinite;
+}
+.garland i {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border-radius: 50%;
+}
+@keyframes garlandBlink { 0%, 100% { opacity: .22; } 50% { opacity: 1; } }
+
+/* Поиск: группа не найдена */
+#search.no-match {
+    border-color: rgba(248, 113, 113, 0.6);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 18px rgba(248, 113, 113, 0.35);
+}
 </style>
 
 <link rel="icon" href="logo.png" type="image/png">
@@ -541,28 +1417,80 @@ filter:blur(60px);
 <div id="hyperspace-flash"></div>
 
  <input id="search" placeholder="Поиск группы...">
-<div id="signature">Галактика расписаний v1.7.5 <span class="dot">•</span> <span class="author">VinylRoads</span></div>
+ 
+ <div id="week-badge">
+    <div class="week-label" id="week-label">—</div>
+    <div class="week-dates" id="week-dates"></div>
+</div>
+ 
+<div id="signature">
+    Галактика расписаний v2.1.1 <span class="dot">•</span> <span class="author">VinylRoads</span>
+    <div class="update-date" id="last-update"></div>
+</div>
 
 <div id="distant-sun">ЧелГУ</div>
-
+<!-- Шаттл «Общие документы» -->
+<div class="shuttle" id="docs-shuttle">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="shuttleHull" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f8fafc"/>
+                <stop offset="0.55" stop-color="#cbd5e1"/>
+                <stop offset="1" stop-color="#475569"/>
+            </linearGradient>
+            <linearGradient id="shuttleBelly" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1e293b"/>
+                <stop offset="1" stop-color="#020617"/>
+            </linearGradient>
+            <linearGradient id="shuttleWing" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e2e8f0"/>
+                <stop offset="1" stop-color="#475569"/>
+            </linearGradient>
+        </defs>
+        <path d="M24 32 L6 52 L24 50 Z" fill="url(#shuttleWing)" stroke="#020617" stroke-width="1"/>
+        <path d="M40 32 L58 52 L40 50 Z" fill="url(#shuttleWing)" stroke="#020617" stroke-width="1"/>
+        <path d="M32 2 C27 8 24 16 23 24 L41 24 C40 16 37 8 32 2 Z" fill="url(#shuttleHull)" stroke="#020617" stroke-width="1.2"/>
+        <path d="M23 24 L41 24 L44 50 L20 50 Z" fill="url(#shuttleHull)" stroke="#020617" stroke-width="1.2"/>
+        <path d="M23 36 L41 36 L43 50 L21 50 Z" fill="url(#shuttleBelly)"/>
+        <path d="M28 10 C30 8 34 8 36 10 L34.5 16 L29.5 16 Z" fill="#0ea5e9" opacity="0.9" stroke="#020617" stroke-width="0.8"/>
+        <path d="M29 24 L35 24 L35 17 L32 15 L29 17 Z" fill="#cbd5e1" stroke="#020617" stroke-width="0.8"/>
+        <rect x="24" y="40" width="16" height="2" fill="#dc2626" opacity="0.85"/>
+        <circle cx="26" cy="51" r="2.2" fill="#0f172a" stroke="#000" stroke-width="0.6"/>
+        <circle cx="38" cy="51" r="2.2" fill="#0f172a" stroke="#000" stroke-width="0.6"/>
+        <circle cx="32" cy="53" r="2.5" fill="#0f172a" stroke="#000" stroke-width="0.6"/>
+    </svg>
+    <div class="ship-trail"></div>
+    <svg class="ship-new" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="shHull" x1="0" x2="1"><stop offset="0" stop-color="#9fb2cc"/><stop offset=".38" stop-color="#ffffff"/><stop offset="1" stop-color="#7f93b2"/></linearGradient>
+            <linearGradient id="shWingL" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe6f5"/><stop offset="1" stop-color="#5d7093"/></linearGradient>
+            <linearGradient id="shWingR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9c8de"/><stop offset="1" stop-color="#43557a"/></linearGradient>
+            <linearGradient id="shGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0c3b66"/></linearGradient>
+        </defs>
+        <path d="M26 26 C23 36 14 44 5 50 L6 54 L27 50 Z" fill="url(#shWingL)"/>
+        <path d="M38 26 C41 36 50 44 59 50 L58 54 L37 50 Z" fill="url(#shWingR)"/>
+        <path d="M5 50 L6 54 L15 52.3 L13 45.2 Z M59 50 L58 54 L49 52.3 L51 45.2 Z" fill="#f97316"/>
+        <rect x="24" y="48" width="6" height="7" rx="1.6" fill="#1e293b"/><rect x="34" y="48" width="6" height="7" rx="1.6" fill="#1e293b"/>
+        <ellipse cx="27" cy="55" rx="2.4" ry="1.3" fill="#bae6fd"/><ellipse cx="37" cy="55" rx="2.4" ry="1.3" fill="#bae6fd"/>
+        <path d="M32 3 C26.5 11 24 21 24 32 L24.8 51 L39.2 51 L40 32 C40 21 37.5 11 32 3 Z" fill="url(#shHull)"/>
+        <path d="M32 13 C29.2 16.5 28.2 20.5 28.4 24.6 C30.6 26 33.4 26 35.6 24.6 C35.8 20.5 34.8 16.5 32 13 Z" fill="url(#shGlass)"/>
+        <path d="M30.6 16.4 C29.6 18.6 29.3 20.4 29.4 22.6" stroke="#fff" stroke-opacity=".8" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <path d="M32 31 L32 49" stroke="#64748b" stroke-opacity=".55" stroke-width="1.2"/>
+        <path d="M24.3 39.5 L39.7 39.5 L39.5 43 L24.5 43 Z" fill="#f97316"/>
+    </svg>
+    <div class="shuttle-flame"></div>
+    <div class="shuttle-label">Документы</div>
+</div>
 <svg id="galaxy"></svg>
+<div id="nebula"></div>
+<svg id="stars-far"></svg>
+<svg id="stars-mid"></svg>
+<svg id="stars-near"></svg>
 <svg id="dust"></svg>
 <svg id="orbits"></svg>
 <div id="planets"></div>
 
-<div id="files" style="
-position:fixed;
-bottom:20px;
-left:50%;
-transform:translateX(-50%);
-background:#111827;
-padding:14px 18px;
-border-radius:12px;
-color:white;
-max-width:420px;
-display:none;
-z-index:200;
-"></div>
+<div id="files"></div>
 
 <div id="pdf-container" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#000; display:none; flex-direction:column; z-index:300;">
     <div style="background:#111827; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1);">
@@ -577,26 +1505,88 @@ z-index:200;
 
 <script>
 
+// === УМНЫЙ ДЕТЕКТОР УСТРОЙСТВ И БРАУЗЕРОВ ===
+const ua = navigator.userAgent;
+
+// 1. Кто есть кто?
+const isSafari = /^((?!chrome|android).)*safari/i.test(ua) || /iPad|iPhone|iPod/.test(ua);
+const isYandex = /YaBrowser/i.test(ua);
+const isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(ua);
+
+// 2. Проверяем "железо" телефона (работает в Chrome и Яндексе)
+// Считаем устройство слабым, если <= 4 ядер процессора ИЛИ < 4 ГБ оперативки
+const isWeakHardware = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || 
+                       (navigator.deviceMemory && navigator.deviceMemory < 4);
+
+// 3. ПРИНИМАЕМ РЕШЕНИЕ
+// Включаем ЭКО-режим если: это техника Apple ИЛИ это мобильный Яндекс ИЛИ это старый/слабый телефон
+if (isSafari || (isMobile && isYandex) || (isMobile && isWeakHardware)) {
+    document.body.classList.add('eco-mode');
+    console.log("Включен ЭКО-режим: графика упрощена для стабильности");
+}
+
+
+// === ВКЛЮЧАТЕЛИ ЭФФЕКТОВ ===
+// Не понравилось — поставьте false, остальное продолжит работать
+const FX = {
+    sun:       true,  // живое солнце с короной
+    blackhole: true,  // чёрная дыра с диском
+    shuttle:   true,  // новый корабль
+    light:     true,  // факультеты повёрнуты освещённой стороной к солнцу
+    flyOut:    true,  // группы вылетают из центра
+    wave:      true,  // волна у найденной группы
+    starGlow:  true,  // ореолы у крупных звёзд
+    nebula:    true,  // лёгкая сине-розовая туманность
+    orbitGlow: true,  // подсветка орбиты при наведении (ПК)
+    comet:     true,  // редкая комета
+    newYear:   true   // снег и гирлянда по датам ниже
+};
+const NEW_YEAR = { from: "12-25", to: "01-10" }; // месяц-день, включительно
+
+// Проверить новогоднее оформление раньше срока: добавьте к адресу ?ny=1
+const nyParam = new URLSearchParams(location.search).get("ny");
+const isNewYear = (() => {
+    if (!FX.newYear || nyParam === "0") return false;
+    if (nyParam === "1") return true;
+    const d = new Date();
+    const md = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    return NEW_YEAR.from > NEW_YEAR.to ? (md >= NEW_YEAR.from || md <= NEW_YEAR.to)
+                                       : (md >= NEW_YEAR.from && md <= NEW_YEAR.to);
+})();
+
+document.body.classList.toggle("new-sun", FX.sun);
+document.body.classList.toggle("new-hole", FX.blackhole);
+document.body.classList.toggle("new-ship", FX.shuttle);
+
 const pdfContainer = document.getElementById("pdf-container");
 const viewer = document.getElementById("viewer");
 const pdfTitle = document.getElementById("pdf-title");
 const pdfDownload = document.getElementById("pdf-download");
 
+function hideFiles(){
+    const box = document.getElementById("files");
+    box.classList.remove("show");
+    setTimeout(() => { if (!box.classList.contains("show")) box.style.display = "none"; }, 200);
+}
+
 function openPDF(file){
     const flash = document.getElementById("hyperspace-flash");
+    const url = "Расписание/" + encodeURIComponent(file);
+    const prettyName = file.replace(/_/g, " ").replace(/\.pdf$/i, "");
+
+    // iPad в режиме «как на компьютере» притворяется Mac — узнаём его по тачскрину
+    const isTouchDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+                          (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+    // На телефонах открываем вкладку сразу, прямо в клике: из таймера Safari может её заблокировать
+    if (isTouchDevice) window.open(url, '_blank');
+
     flash.classList.add("flash-active");
 
     setTimeout(() => {
-        let url = "Расписание/" + encodeURIComponent(file);
-        let prettyName = file.replace(/_/g, " ").replace(/\.pdf$/i, "");
+        hideFiles();
 
-        document.getElementById("files").style.display = "none";
-
-        let isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
-        if (isMobile) {
-            window.open(url, '_blank');
-        } else {
+        if (!isTouchDevice) {
             pdfTitle.textContent = prettyName;
             pdfDownload.href = url;
             viewer.src = url;
@@ -620,6 +1610,7 @@ window.addEventListener("keydown", e => {
     if(e.key === "Escape"){
         pdfContainer.style.display = "none";
         viewer.src = "";
+        hideFiles();
     }
 });
 
@@ -628,71 +1619,91 @@ let schedule = {}
 let planets = []
 let rings = []
 let mode = "directions"
+function showLoadError(msg){
+    let el = document.getElementById("load-error");
+    if(!el){
+        el = document.createElement("div");
+        el.id = "load-error";
+        el.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);max-width:80vw;padding:14px 18px;border-radius:12px;background:rgba(17,24,39,.95);border:1px solid rgba(255,255,255,.15);color:#fff;font:14px Manrope,Arial,sans-serif;text-align:center;z-index:250";
+        document.body.appendChild(el);
+    }
+    el.textContent = msg;
+}
 
 // Используем Date.now() для 100% обхода кэширования на всех устройствах
 fetch("schedule.json?v=" + Date.now(), {cache: "no-store"})
-.then(r => r.json())
+.then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
 .then(data=>{
 schedule = data
 })
+.catch(err => { console.error(err); showLoadError("Не удалось загрузить расписание. Обновите страницу."); })
 
+fetch("last_update.json?v=" + Date.now(), {cache: "no-store"})
+    .then(r => r.json())
+    .then(data => {
+        if (data.lastUpdate) {
+            document.getElementById("last-update").textContent = 
+                "Расписание обновлено: " + data.lastUpdate;
+        }
+    })
+    .catch(() => console.log("Файл даты обновления не найден"));
+	
 function showFiles(group){
+    let files = schedule[group];
+    if(!files) return;
 
-let files = schedule[group]
+    let box = document.getElementById("files");
+    box.innerHTML = "";
 
-if(!files) return
+    // Заголовок (название группы)
+    let title = document.createElement("div");
+    title.className = "file-title";
+    title.textContent = group;
+    box.appendChild(title);
 
-let box = document.getElementById("files")
-box.style.display="block"
+    // Список файлов
+    files.forEach(f => {
+        let div = document.createElement("div");
+        div.className = "file-item";
 
-box.innerHTML=""
+        // Иконка документа
+        let icon = document.createElement("div");
+        icon.className = "file-icon";
+        icon.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>`;
+        
+        // Название файла
+        let name = document.createElement("div");
+        name.className = "file-name";
+        let prettyName = f.replace(/_/g, " ").replace(/\.pdf$/i, "");
+        name.textContent = prettyName;
 
-let title=document.createElement("b")
-title.textContent=group
-box.appendChild(title)
+        div.appendChild(icon);
+        div.appendChild(name);
+        
+        div.onclick = () => openPDF(f);
+        box.appendChild(div);
+    });
 
-box.appendChild(document.createElement("br"))
-box.appendChild(document.createElement("br"))
+    // Кнопка закрытия
+    let close = document.createElement("div");
+    close.className = "file-close";
+    close.textContent = "Закрыть окно";
+    close.onclick = hideFiles;
+    box.appendChild(close);
 
-files.forEach(f=>{
-
-let div=document.createElement("div")
-
-div.style.margin="6px 0"
-div.style.cursor="pointer"
-div.style.color="#60a5fa"
-
-// Убираем подчеркивания и расширение .pdf для красоты
-let prettyName = f.replace(/_/g, " ").replace(/\.pdf$/i, "");
-div.textContent = prettyName;
-
-div.onclick=()=>openPDF(f)
-
-box.appendChild(div)
-
-})
-
-let close=document.createElement("div")
-close.textContent="закрыть"
-
-close.style.marginTop="10px"
-close.style.color="#aaa"
-close.style.cursor="pointer"
-
-close.onclick=()=>box.style.display="none"
-
-box.appendChild(close)
-
+    // Показываем с анимацией
+    box.style.display = "block";
+    box.offsetHeight; // Принудительный reflow для анимации
+    box.classList.add('show');
 }
 
 fetch("groups.json?" + Date.now())
-.then(r => r.json())
+.then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
 .then(data => {
-
-directions = data
-createPlanets(Object.keys(directions))
-
+    directions = data
+    createPlanets(Object.keys(directions))
 })
+.catch(err => { console.error(err); showLoadError("Не удалось загрузить список групп. Обновите страницу."); })
 
 const svg=document.getElementById("galaxy")
 const dust=document.getElementById("dust")
@@ -701,6 +1712,8 @@ const dustLayer = document.getElementById("dust")
 const container=document.getElementById("planets")
 container._tx = 0
 container._ty = 0
+// Шаттл «Документы»
+let docsShuttle = null;
 const searchInput=document.getElementById("search")
 
 let w=window.innerWidth
@@ -729,9 +1742,31 @@ cy=h/2
 
 svg.setAttribute("viewBox",`0 0 ${w} ${h}`)
 
+// Пересоздаём звёзды во всех трёх слоях
+Object.values(starLayers).forEach(layer => {
+    layer.svg.innerHTML = "";
+    layer.svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    layer.stars = [];
+});
+
+// Адаптивное количество звёзд под размер экрана и тип устройства
+let starMul;
+if (isMobile) {
+    starMul = isWeakHardware ? 0.45 : 0.6;
+} else {
+    starMul = 1;
+}
+
+stars("far",  Math.floor(250 * starMul), 0.5, 1,   0.2, 0.5);
+stars("mid",  Math.floor(150 * starMul), 1,   1.6, 0.4, 0.7);
+stars("near", Math.floor(50  * starMul), 1.8, 2.6, 0.6, 1);
+bigStars();
+
 dust.innerHTML=""
 createDust()
 }
+
+
 
 let lastWidth = window.innerWidth
 let lastHeight = window.innerHeight
@@ -762,7 +1797,11 @@ resizeTimeout = setTimeout(() => {
 
 })
 
-const types=["rock","ice","gas","lava"]
+const types = [
+    "rock", "ice", "gas", "lava",
+    "ocean", "desert", "storm", "sapphire", "aurora",
+    "nebula", "gold", "emerald", "shadow", "plasma", "magma"
+];
 
 function typeFromName(name){
 let n=0
@@ -782,7 +1821,144 @@ centralPlanet.style.zIndex = "10";
 
 container.appendChild(centralPlanet);
 
+// === ТЕКСТУРЫ СОЛНЦА И ЧЁРНОЙ ДЫРЫ ===
+// Рисуются один раз при загрузке, дальше это обычные картинки
+const sunCorona = document.createElement("div");
+sunCorona.id = "sun-corona";
+container.insertBefore(sunCorona, centralPlanet);
 
+(function makeTextures(){
+    const setTex = (name, c) => document.documentElement.style.setProperty(name, `url(${c.toDataURL()})`);
+    const canvas = n => { const c = document.createElement("canvas"); c.width = c.height = n; return c; };
+    const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+    const smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+
+    // Плавный шум, замкнутый по сетке 64x64
+    const grid = Float32Array.from({length: 4096}, () => Math.random());
+    const noise = (x, y) => {
+        const xi = Math.floor(x), yi = Math.floor(y);
+        let fx = x - xi, fy = y - yi;
+        fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+        const g = (a, b) => grid[(b & 63) * 64 + (a & 63)];
+        return (g(xi, yi) * (1 - fx) + g(xi + 1, yi) * fx) * (1 - fy) + (g(xi, yi + 1) * (1 - fx) + g(xi + 1, yi + 1) * fx) * fy;
+    };
+    const paint = (n, fn) => {
+        const c = canvas(n), g = c.getContext("2d"), im = g.createImageData(n, n), out = [0, 0, 0, 0];
+        for (let y = 0, k = 0; y < n; y++) for (let x = 0; x < n; x++, k += 4) {
+            fn((x + .5) / n * 2 - 1, (y + .5) / n * 2 - 1, out);
+            im.data[k] = out[0]; im.data[k + 1] = out[1]; im.data[k + 2] = out[2]; im.data[k + 3] = out[3];
+        }
+        g.putImageData(im, 0, 0);
+        return c;
+    };
+
+    // Солнце: светлое ядро, потемнение к краю, грануляция
+    setTex("--sun-tex", paint(336, (x, y, o) => {
+        const r = Math.hypot(x, y), z = Math.sqrt(Math.max(0, 1 - r * r));
+        const u = x / (0.55 + 0.45 * z), v = y / (0.55 + 0.45 * z);
+        const warp = noise(u * 3 + 9, v * 3 + 4) * 1.6;
+        const cells = noise(u * 9 + warp, v * 9 - warp) * .55 + noise(u * 19 + 30, v * 19 + warp) * .3 + noise(u * 38, v * 38 + 11) * .15;
+        const flow = noise(u * 2.2 + 40, v * 2.2 + 17);
+        const t = clamp(0.02 + 0.8 * Math.pow(z, .75) + (cells - .5) * .34 + (flow - .5) * .26);
+        // тёмно-оранжевый -> янтарный -> жёлтый -> почти белый
+        const a = smooth(0, .4, t), b = smooth(.38, .76, t), c = smooth(.76, 1, t);
+        o[0] = 214 + 34 * a + 7 * b;
+        o[1] = 74 + 74 * a + 58 * b + 36 * c;
+        o[2] = 10 + 12 * a + 48 * b + 110 * c;
+        o[3] = 255;
+    }));
+
+    // Корона: мягкие лучи разной длины
+    setTex("--corona-tex", paint(330, (x, y, o) => {
+        const r = Math.hypot(x, y), ux = x / (r || 1), uy = y / (r || 1);
+        // шум берём по окружности, поэтому лучи замыкаются без шва
+        const ray = noise(ux * 2 + 10, uy * 2 + 10) * .5 + noise(ux * 5 + 30, uy * 5 + 20) * .3 + noise(ux * 10 + 25, uy * 10 + 45) * .2;
+        const reach = .34 + .62 * Math.pow(ray, 1.5);
+        const k = Math.pow(clamp(1 - (r - .24) / reach), 2.4) * smooth(1, .8, r) * (.55 + .75 * ray);
+        o[0] = 255; o[1] = 150 + 70 * k; o[2] = 60 + 90 * k;
+        o[3] = 150 * clamp(k);
+    }));
+
+    // Чёрная дыра: шар занимает 1/3 картинки
+    const tilt = -.3, ct = Math.cos(tilt), st = Math.sin(tilt);
+    const hole = glowOnly => (x, y, o) => {
+        const px = x * 3, py = y * 3;                 // радиус шара = 1
+        const r = Math.hypot(px, py);
+        const X = px * ct + py * st, Y = -px * st + py * ct;
+        if (r > 1.75 && Math.abs(Y) > .6 && !glowOnly || r > 2.95) { o[3] = 0; return; } // пустые углы
+        const rho = Math.hypot(X, Y / .2);            // расстояние в плоскости диска
+        const ang = Math.atan2(Y / .2, X);
+        const side = 1 - .42 * X / Math.max(rho, .01); // край, летящий на нас, ярче
+        let disk = smooth(1.22, 1.42, rho) * Math.pow(clamp((2.75 - rho) / 1.45), 1.35) * side;
+        disk *= .62 + .55 * noise(rho * 9 + 5, 7) + .25 * noise(rho * 22, ang * 2 + 9);
+        const behind = Y < 0 && r < 1.01;
+        if (behind) disk = 0;
+        // свет, загнутый гравитацией над и под шаром
+        const up = clamp(-Y / Math.max(r, .01));
+        const arc = smooth(1.0, 1.06, r) * Math.pow(clamp((1.72 - r) / .62), 1.7) * (.22 + 1.05 * up) * side;
+        const rim = Math.exp(-Math.pow((r - 1.035) / .028, 2)) * (.75 + .25 * side);
+        const light = disk * 1.25 + arc * 1.05 + rim * .8;
+        const heat = clamp(light * .75 + rim * .4 + (1.9 - rho) * .12);
+        const shade = smooth(1.02, .985, r) * (disk > 0 ? 1 - clamp(disk * 1.3) : 1); // чёрный шар
+        const a = clamp(light);
+        o[0] = 255 * (glowOnly ? 1 : clamp(light * 1.6 + (1 - shade)));
+        o[1] = (92 + 140 * heat) * (glowOnly ? 1 : clamp(light * 1.6 + (1 - shade)));
+        o[2] = (22 + 175 * heat * heat) * (glowOnly ? 1 : clamp(light * 1.6 + (1 - shade)));
+        // сияние вокруг шара, на самом шаре его нет
+        const halo = smooth(1, 1.12, r) * Math.pow(clamp((2.6 - r) / 1.6), 2.2) * .5;
+        // и на подписи факультета пульсация не ложится
+        const free = r > 1.02 ? 1 : smooth(.22, .42, py);
+        o[3] = 255 * (glowOnly ? clamp(a * .75 * free + halo) : Math.max(a, r < 1.02 ? smooth(1.02, .985, r) : 0));
+    };
+    if (FX.blackhole) {
+        setTex("--hole-tex", paint(isMobile ? 420 : 520, hole(false)));
+        setTex("--hole-glow", paint(200, hole(true)));
+    }
+
+    // Туманность: облака двух оттенков, у краёв экрана растворяются
+    if (FX.nebula) {
+        const fbm = (x, y) => noise(x, y) * .5 + noise(x * 2.1 + 7, y * 2.1 + 3) * .27 + noise(x * 4.3 + 19, y * 4.3 + 11) * .15 + noise(x * 8.7, y * 8.7 + 29) * .08;
+        // После первого показа страницы, чтобы не задерживать её; появляется плавно
+        setTimeout(() => {
+        setTex("--nebula-tex", paint(isMobile ? 220 : 340, (x, y, o) => {
+            const wx = fbm(x * 1.6 + 20, y * 1.6 + 5) * 1.6, wy = fbm(x * 1.6 + 3, y * 1.6 + 31) * 1.6;
+            const blue = smooth(.44, .78, fbm(x * 1.7 + wx + 10, y * 1.7 + wy + 12));
+            const pink = smooth(.47, .8, fbm(x * 1.5 - wy + 41, y * 1.5 + wx + 27));
+            const edge = smooth(1.25, .45, Math.hypot(x, y));
+            const sum = blue + pink + .001;
+            o[0] = (72 * blue + 226 * pink) / sum;
+            o[1] = (120 * blue + 84 * pink) / sum;
+            o[2] = (255 * blue + 178 * pink) / sum;
+            o[3] = 40 * clamp(blue * .9 + pink * .8) * edge + Math.random();
+        }));
+        document.getElementById("nebula").style.opacity = 1;
+        }, 350);
+    } else document.getElementById("nebula").remove();
+})();
+
+
+
+// Чёткая копия планеты (см. .planet-hd в стилях)
+function addHd(el, name, background) {
+    const hd = document.createElement("div");
+    hd.className = "planet-hd";
+    if (background) { // солнце — ровный круг; у чёрной дыры чёткая только подпись, сияние мягкое и так
+        hd.classList.add("hd-flat");
+        hd.style.background = background;
+    } else {
+        el.classList.forEach(c => { if (types.includes(c)) hd.classList.add(c); });
+    }
+    if (el.classList.contains("sun-core")) hd.classList.add("hd-sun");
+    if (el.classList.contains("blackhole")) hd.classList.add("hd-hole");
+    hd.dataset.name = name;
+    el.appendChild(hd);
+
+    if (el.classList.contains("blackhole")) {
+        const breath = document.createElement("div");
+        breath.className = "hole-breath";
+        el.appendChild(breath);
+    }
+}
 
 let label = { textContent: "ЧелГУ" }; // Сохраняем переменную для логики скрипта
 
@@ -797,7 +1973,7 @@ function updateCenter(name) {
         centralPlanet.style.transition = "none";
         distantSun.classList.remove("visible"); 
         
-                centralPlanet.className = "planet"; 
+        centralPlanet.className = "planet sun-core"; 
         centralPlanet.style.width = "72px"; 
         centralPlanet.style.height = "72px"; // Теперь снова круглое!
 
@@ -833,14 +2009,33 @@ function updateCenter(name) {
         centralPlanet.style.fontWeight = "";
         centralPlanet.style.letterSpacing = "";
     }
+
+    sunCorona.classList.toggle("on", name === "ЧелГУ");
+    addHd(centralPlanet, name, name === "ЧелГУ" ? "#fbbf24" : centralPlanet.classList.contains("blackhole") ? "none" : "");
 }
 
 
 
 updateCenter("ЧелГУ");
 
-let starLayer=document.createElementNS("http://www.w3.org/2000/svg","g")
-svg.appendChild(starLayer)
+// ===== ЗВЁЗДЫ (3 СЛОЯ С ПАРАЛЛАКСОМ) =====
+const starLayers = {
+    far: {
+        svg: document.getElementById("stars-far"),
+        stars: [],
+        parallax: 0.01
+    },
+    mid: {
+        svg: document.getElementById("stars-mid"),
+        stars: [],
+        parallax: 0.03
+    },
+    near: {
+        svg: document.getElementById("stars-near"),
+        stars: [],
+        parallax: 0.06
+    }
+};
 
 // ===== ГАЛАКТИЧЕСКАЯ ПЫЛЬ =====
 
@@ -928,88 +2123,145 @@ dust.appendChild(cloud)
 
 updateSize()
 
-let starList=[]
+function stars(layerKey, count, minSize, maxSize, minOpacity, maxOpacity){
+    const layer = starLayers[layerKey];
+    const colors = ["#ffffff", "#ffe9a3", "#fff6d6", "#cfe9ff"];
 
-function stars(count,size,opacity){
+    for(let i = 0; i < count; i++){
+        let s = document.createElementNS("http://www.w3.org/2000/svg", "circle");
 
-for(let i=0;i<count;i++){
+        s._x = Math.random() * w;
+        s._o = minOpacity + Math.random() * (maxOpacity - minOpacity);
+        s._lastO = s._o;
+        // Мерцание не выходит за яркость своего слоя, иначе дальние звёзды со временем ярчают
+        s._oMin = Math.max(0.2, minOpacity - 0.05);
+        s._oMax = Math.min(1, maxOpacity + 0.05);
 
-let s=document.createElementNS("http://www.w3.org/2000/svg","circle")
+        s.setAttribute("cx", s._x);
+        s.setAttribute("cy", Math.random() * h);
+        s.setAttribute("r", minSize + Math.random() * (maxSize - minSize));
+        s.setAttribute("fill", colors[Math.floor(Math.random() * colors.length)]);
+        s.setAttribute("opacity", s._o.toFixed(2));
 
-// Кэшируем параметры в самом объекте
-s._x = Math.random()*w;
-s._o = opacity;
-s._parallax = (i % 3) * 0.02;
-
-s.setAttribute("cx", s._x)
-s.setAttribute("cy",Math.random()*h)
-s.setAttribute("r",Math.random()*size)
-let colors=[
-"#ffffff",
-"#ffe9a3",
-"#fff6d6",
-"#cfe9ff"
-]
-
-s.setAttribute(
-"fill",
-colors[Math.floor(Math.random()*colors.length)]
-)
-s.setAttribute("opacity", s._o)
-
-starLayer.appendChild(s)
-starList.push(s)
-
+        layer.svg.appendChild(s);
+        layer.stars.push(s);
+    }
 }
 
-}
-
-stars(200,1,.4)
-stars(120,1.5,.7)
-stars(60,2,1)
 
 function bigStars(){
+    const count = isMobile ? 6 : 12;
+    const NS = "http://www.w3.org/2000/svg";
+    // Крупные звёзды идут в ближний слой — они самые выразительные
+    const svg = starLayers.near.svg;
 
-for(let i=0;i<12;i++){
+    if (FX.starGlow) {
+        const defs = document.createElementNS(NS, "defs");
+        defs.innerHTML = `<radialGradient id="starGlow">
+            <stop offset="0" stop-color="#fff"/><stop offset=".2" stop-color="#fff"/>
+            <stop offset=".3" stop-color="#dbeafe" stop-opacity=".5"/>
+            <stop offset=".55" stop-color="#93c5fd" stop-opacity=".14"/>
+            <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>`;
+        svg.appendChild(defs);
+    }
 
-let s=document.createElementNS("http://www.w3.org/2000/svg","circle")
-
-s.setAttribute("cx",Math.random()*w)
-s.setAttribute("cy",Math.random()*h)
-
-s.setAttribute("r",3 + Math.random()*2)
-
-s.setAttribute("fill","#ffffff")
-
-s.setAttribute("class","big-star")
-
-starLayer.appendChild(s)
-
+    for(let i=0;i<count;i++){
+        const x = Math.random()*w, y = Math.random()*h, r = 3 + Math.random()*2;
+        const s = document.createElementNS(NS, FX.starGlow ? "g" : "circle");
+        if (FX.starGlow) {
+            const R = r * 3.6;
+            let shape = `<circle cx="${x}" cy="${y}" r="${R}" fill="url(#starGlow)"/>`;
+            if (i < 3) { // у трёх звёзд тонкие лучики
+                const L = r * 4, t = r * .2;
+                shape += `<path fill="#fff" opacity=".55" d="M${x-L} ${y}L${x} ${y-t}L${x+L} ${y}L${x} ${y+t}Z M${x} ${y-L}L${x+t} ${y}L${x} ${y+L}L${x-t} ${y}Z"/>`;
+            }
+            s.innerHTML = shape;
+        } else {
+            s.setAttribute("cx", x);
+            s.setAttribute("cy", y);
+            s.setAttribute("r", r);
+            s.setAttribute("fill", "#ffffff");
+        }
+        s.setAttribute("class", "big-star");
+        svg.appendChild(s);
+    }
 }
-
-}
-
-bigStars()
 
 let galaxyRotation = 0
 let dustRotation = 0
+
+function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+// === СОЗДАНИЕ ШАТТЛА «ДОКУМЕНТЫ» ===
+function createDocsShuttle() {
+    docsShuttle = document.getElementById("docs-shuttle");
+    if (!docsShuttle) return;
+    
+docsShuttle._radiusX = w * 0.42;
+docsShuttle._radiusY = h * 0.14;         // узкая по вертикали
+docsShuttle._centerY = h * 0.82;          // центр орбиты в нижней части экрана
+docsShuttle._angle = Math.PI * 1.25;      // старт слева
+docsShuttle._speed = 0.00032;
+    docsShuttle._hoverScale = 1;
+    
+    if (!docsShuttle._bound) {
+        docsShuttle._bound = true;
+        docsShuttle.addEventListener("pointerenter", () => docsShuttle._hoverScale = 1.2);
+        docsShuttle.addEventListener("pointerleave", () => docsShuttle._hoverScale = 1);
+        docsShuttle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showFiles("Общие документы");
+        });
+    }
+}
+
+// Блик на текстурах нарисован слева сверху (точка 30% 25%). Угол орбиты плюс эта поправка
+// направляют его на солнце в центре
+const SUN_LIGHT_OFFSET = Math.PI - Math.atan2(-25, -20);
 
 function createPlanets(list){
 
 if(!list || list.length===0) return
 
+if (mode === "directions") {
+    window._typeCounter = 0;
+}
+
 planets.forEach(p=>p.el?.classList.remove("highlight"))
 
 // Аккуратно удаляем всё из контейнера, КРОМЕ нашего Умного Центра
 Array.from(container.children).forEach(child => {
-    if (child !== centralPlanet) child.remove();
+    if (child !== centralPlanet && child !== sunCorona) child.remove();
 });
+
+// === ШАТТЛ «ДОКУМЕНТЫ» ===
+if (mode === "directions") {
+    createDocsShuttle();
+    docsShuttle.style.display = "block";
+} else {
+    if (docsShuttle) docsShuttle.style.display = "none";
+}
+// Не создаём планету «Общие документы» — вместо неё шаттл
+list = list.filter(n => n !== "Общие документы");
 
 orbitLayer.innerHTML=""
 planets=[]
 rings=[]
 
 let blackHoleCreated = false
+
+// Заранее выбираем индекс, который станет чёрной дырой
+// (только для режима "directions", иначе — нет)
+const blackHoleIndex = (mode === "directions" && list.length > 0)
+    ? Math.floor(Math.random() * list.length)
+    : -1;
 
 let armCount = 3
 let base = Math.min(w,h)
@@ -1070,17 +2322,28 @@ size = Math.max(18,base*0.018)
 // Сохраняем внешний вид, чтобы при клике центр выглядел точно так же
 if (!window.facultyStyles) window.facultyStyles = {};
 
+// Готовим уникальный набор типов для главной сцены (один раз за сессию)
+if (mode === "directions" && !window._shuffledTypes) {
+    window._shuffledTypes = shuffle(types);
+}
+
 if (mode === "directions" && window.facultyStyles[name]) {
+    // Уже сохранён стиль для этого факультета — используем его
     el.className = window.facultyStyles[name];
-} else {
-    if(!blackHoleCreated && Math.random() < 0.18){
-        el.className = "planet blackhole"
-        blackHoleCreated = true
-    }else{
-        el.className = "planet " + types[i % types.length]
+} else if (mode === "directions") {
+    // Чёрная дыра гарантированно одна — заранее выбранный факультет
+    if (i === blackHoleIndex) {
+        el.className = "planet blackhole";
+        blackHoleCreated = true;
+    } else {
+        const typeIdx = (window._typeCounter || 0) % window._shuffledTypes.length;
+        el.className = "planet " + window._shuffledTypes[typeIdx];
+        window._typeCounter = (window._typeCounter || 0) + 1;
     }
-    
-    if (mode === "directions") window.facultyStyles[name] = el.className;
+    window.facultyStyles[name] = el.className;
+} else {
+    // Режим групп — обычный тип по индексу
+    el.className = "planet " + types[i % types.length];
 }
 
 el.innerText=name
@@ -1093,6 +2356,26 @@ if(el.classList.contains("blackhole")){
     // Обычные планеты
     el.style.width = size + "px"
     el.style.height = size + "px"
+}
+
+addHd(el, name, el.classList.contains("blackhole") ? "none" : "");
+
+// Факультет освещён солнцем: поверхность (и её чёткая копия) вращается отдельно от подписи
+let skins = null;
+if (FX.light && mode === "directions" && !el.classList.contains("blackhole")) {
+    const type = types.find(t => el.classList.contains(t));
+    const hd = el.querySelector(".planet-hd");
+    skins = [el, hd].map(parent => {
+        const skin = document.createElement("div");
+        skin.className = "planet-skin " + type;
+        skin.style.transform = `rotate(${angle + SUN_LIGHT_OFFSET}rad)`;
+        parent.appendChild(skin);
+        return skin;
+    });
+    el.classList.remove(type);
+    el.classList.add("lit");
+    hd.classList.remove(type);
+    hd.classList.add("hd-flat");
 }
 
 container.appendChild(el)
@@ -1144,8 +2427,9 @@ if (canHaveRing && (window.planetWithRing === name || (!window.planetWithRing &&
         
        
         let s = 1.5 + Math.random() * 2.5;
-        asteroid.style.width = s + "px";
-        asteroid.style.height = s + "px";
+        asteroid.style.width = s * 2 + "px";
+        asteroid.style.height = s * 2 + "px";
+        asteroid.style.transformOrigin = "0 0";
         asteroid.style.borderRadius = "50%";
         
         
@@ -1163,7 +2447,7 @@ if (canHaveRing && (window.planetWithRing === name || (!window.planetWithRing &&
             angle: Math.random() * Math.PI * 2,
           
             radius: (size / 2) * 1.6 + Math.random() * (size * 0.35),
-            tilt: 0.25,
+            tilt: 0.42, // передний край кольца проходит ниже подписи
             speed: 0.002 + Math.random() * 0.003
         });
     }
@@ -1188,9 +2472,18 @@ el.addEventListener("pointerenter", () => el._hoverScale = 1.2);
 el.addEventListener("pointerleave", () => el._hoverScale = 1);
 el._hoverScale = 1;
 
+if (FX.orbitGlow && !isMobile) {
+    el.addEventListener("pointerenter", () => orbit.classList.add("lit"));
+    el.addEventListener("pointerleave", () => orbit.classList.remove("lit"));
+}
+
 planets.push({
 name,
 el,
+skins,
+skinAngle: angle,
+index: i,
+flying: FX.flyOut && mode === "groups",
 radius,
 angle,
 speed:mode==="directions"
@@ -1203,6 +2496,9 @@ halfSize: size / 2 // Кэшируем половину размера для б
 
 })
 
+if (FX.flyOut && mode === "groups") orbitLayer.animate([{opacity: 0}, {opacity: 1}], {duration: 900, easing: "ease-out"});
+addGarland(mode === "directions" ? list.length * 0.62 : Math.min(list.length * 0.5, 6), list.length, base);
+
 // === КОЛЬЦО АСТЕРОИДОВ ВОКРУГ ЦЕНТРАЛЬНОЙ ПЛАНЕТЫ ===
 
 if (mode === "groups" && label.textContent === window.planetWithRing) {
@@ -1212,8 +2508,9 @@ if (mode === "groups" && label.textContent === window.planetWithRing) {
         asteroid.style.position = "absolute";
         
         let s = 1.5 + Math.random() * 3;
-        asteroid.style.width = s + "px";
-        asteroid.style.height = s + "px";
+        asteroid.style.width = s * 2 + "px";
+        asteroid.style.height = s * 2 + "px";
+        asteroid.style.transformOrigin = "0 0";
         asteroid.style.borderRadius = "50%";
         
         let colors = ["#cbd5e1", "#f8fafc", "#94a3b8", "#e2e8f0", "#fbbf24"];
@@ -1243,6 +2540,31 @@ if (mode === "groups" && label.textContent === window.planetWithRing) {
 
 
 
+// === НОВОГОДНЯЯ ГИРЛЯНДА на одной из орбит ===
+function addGarland(at, total, base){
+    if (!isNewYear || !total) return;
+    const i = Math.floor(at);
+    const radius = mode === "directions" ? base * 0.2 + (i / total) * (base * 0.35) : base * 0.18 + i * base * 0.035;
+    const colors = ["255,92,92", "255,206,92", "96,226,140", "104,178,255"];
+    const bulbs = Math.max(16, Math.round(radius * 2 * Math.PI / 38 / 4) * 4);
+    // Две половины лампочек мигают по очереди, меняется только прозрачность
+    [0, 1].forEach(phase => {
+        const ring = document.createElement("div");
+        ring.className = "garland";
+        ring.style.animationDelay = (phase * -1.6) + "s";
+        for (let b = phase; b < bulbs; b += 2) {
+            const a = b / bulbs * Math.PI * 2;
+            const c = colors[b % 4];
+            const bulb = document.createElement("i");
+            bulb.style.left = Math.cos(a) * radius + "px";
+            bulb.style.top = Math.sin(a) * radius + "px";
+            bulb.style.background = `radial-gradient(circle, #fff 0%, rgb(${c}) 16%, rgba(${c},.42) 32%, rgba(${c},.1) 60%, transparent 72%)`;
+            ring.appendChild(bulb);
+        }
+        container.appendChild(ring);
+    });
+}
+
 function resetHome(){
 
 mode="directions"
@@ -1255,30 +2577,49 @@ createPlanets(Object.keys(directions))
 
 updateCenter("ЧелГУ");
 
-document.getElementById("files").style.display="none"
+hideFiles()
+    camTargetX = 0
+    camTargetY = 0
+    camMoving = false
+    vel = 0
     container._tx = 0
     container._ty = 0
-    zoom = 0.8 // Синхронизируем переменную
+    zoom = 0.75 // Синхронизируем переменную
     container.style.transform=`translate(0px,0px) scale(${zoom})`
+}
+
+// === ПОИСК ===
+// Нормализация: регистр, ё, пробелы и дефисы, латинские буквы-двойники (A→А, P→Р, C→С…)
+const LAT_TO_CYR = {a:"а", b:"в", c:"с", e:"е", h:"н", k:"к", m:"м", o:"о", p:"р", t:"т", x:"х", y:"у"};
+function normalizeQuery(s){
+    return s.toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/[abcehkmoptxy]/g, ch => LAT_TO_CYR[ch])
+        .replace(/[\s\-–—_.]/g, "");
 }
 
 function findGroup(query){
 
-query=query.toLowerCase()
+let q = normalizeQuery(query)
 
 let best=null
 let bestDir=null
 let bestScore=0
 
+if(!q) return {group:best,dir:bestDir}
+
 for(let d in directions){
+
+if(d === "Общие документы") continue
 
 for(let g of directions[d]){
 
-let gl=g.toLowerCase()
+let gl=normalizeQuery(g)
 
-if(gl.includes(query)){
+if(gl.includes(q)){
 
-let score=query.length/gl.length
+// Совпадение с начала названия важнее совпадения в середине
+let score=q.length/gl.length + (gl.startsWith(q) ? 1 : 0)
 
 if(score>bestScore){
 best=g
@@ -1296,49 +2637,49 @@ return {group:best,dir:bestDir}
 
 }
 
-
+// Есть ли общий документ с таким названием (ищем от 3 символов, чтобы не перехватывать ввод группы)
+function findGeneralDoc(query){
+    const files = schedule["Общие документы"];
+    const q = normalizeQuery(query);
+    if (!files || q.length < 3) return false;
+    if ("общиедокументы".includes(q)) return true;
+    return files.some(f => normalizeQuery(f.replace(/\.pdf$/i, "")).includes(q));
+}
 
 searchInput.addEventListener("input",function(){
 
-let v=this.value.trim().toLowerCase()
+let v=this.value.trim()
 
 planets.forEach(p=>p.el.classList.remove("highlight"))
+this.classList.remove("no-match")
+this._found = null
 
 if(!v) return
 
-// 1. Сначала ищем по названиям ОБЩИХ ФАЙЛОВ
-let foundInGeneral = false;
-if (schedule["Общие документы"]) {
-    for (let file of schedule["Общие документы"]) {
-        // Очищаем имя файла так же, как при выводе
-        let pretty = file.replace(/_/g, " ").replace(/\.pdf$/i, "").toLowerCase();
-        if (pretty.includes(v)) {
-            foundInGeneral = true;
-            break;
-        }
-    }
-}
-
-
-if (foundInGeneral && mode === "directions") {
-    let p = planets.find(x => x.name === "Общие документы");
-    if (p) {
-        p.el.classList.add("highlight");
-        flyToPlanet(p);
-    }
-    return; 
-}
-
-
 let result=findGroup(v)
 
-if(!result.group) return
+if(!result.group){
+    // Группы нет — может, это общий документ (расписание звонков и т.п.)
+    if (findGeneralDoc(v)) {
+        showFiles("Общие документы");
+        return;
+    }
+    if (normalizeQuery(v).length >= 2) this.classList.add("no-match");
+    return
+}
+
+this._found = result.group
+
+// Нашли группу — убираем окно общих документов, если оно осталось
+const filesBox = document.getElementById("files");
+const filesTitle = filesBox.querySelector(".file-title");
+if (filesBox.classList.contains("show") && filesTitle && filesTitle.textContent === "Общие документы") hideFiles();
 
 if(mode!=="groups" || label.textContent!==result.dir){
 
 mode="groups"
-updateCenter(result.dir); 
-createPlanets(directions[result.dir]); // 
+updateCenter(result.dir);
+createPlanets(directions[result.dir]); //
 
 }
 
@@ -1347,6 +2688,7 @@ let p = planets.find(x => x.name === result.group)
 if(p){
 p.el.classList.add("highlight")
 flyToPlanet(p)
+if (this._waved !== p.el) { this._waved = p.el; foundWave(p) }
 }else{
 
 setTimeout(()=>{
@@ -1363,6 +2705,28 @@ flyToPlanet(p2)
 }
 
 })
+
+// Enter: открыть расписание найденной группы и спрятать клавиатуру
+searchInput.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    if (searchInput._found) showFiles(searchInput._found);
+    searchInput.blur();
+});
+
+// Два мягких кольца расходятся от найденной группы
+function foundWave(p){
+    if (!FX.wave) return;
+    [250, 750, 1250].forEach(delay => {
+        const ring = document.createElement("div");
+        ring.className = "found-wave";
+        p.el.appendChild(ring);
+        ring.animate([
+            { transform: "scale(.18)", opacity: 0 },
+            { transform: "scale(.3)", opacity: .95, offset: .12 },
+            { transform: "scale(1)", opacity: 0 }
+        ], { duration: 1500, delay, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => ring.remove();
+    });
+}
 
 function flyToPlanet(p){
 
@@ -1381,8 +2745,9 @@ if (document.activeElement === searchInput) {
     yOffset = h * 0.25; 
 }
 
-camTargetX = -x
-camTargetY = -y - yOffset
+// Планета на экране сдвинута с учётом зума, поэтому и камеру двигаем с ним
+camTargetX = -x * zoom
+camTargetY = -y * zoom - yOffset
 
 camMoving = true
 
@@ -1391,9 +2756,12 @@ camMoving = true
 
 container.addEventListener("click",e=>{
 
-if(!e.target.classList.contains("planet")) return
+const target = e.target.closest(".planet")
 
-let name=e.target.innerText
+// Центральное солнце/факультет не кликается: иначе на главном экране ломается навигация
+if(!target || target === centralPlanet) return
+
+let name=target.innerText
 
 // НОВОЕ: Если кликнули на Общие документы — сразу показываем их файлы
 if (name === "Общие документы") {
@@ -1430,27 +2798,47 @@ document.getElementById("distant-sun").onclick = () => {
 let drag=false
 let vel=0
 
-window.addEventListener("pointerdown",()=>drag=true)
-window.addEventListener("pointerup",()=>drag=false)
+// Активные касания и кнопки мыши. Крутим галактику только одним пальцем или мышью,
+// чтобы щипок для зума её не раскручивал
+const activePointers = new Map();
+
+window.addEventListener("pointerdown", e => {
+    activePointers.set(e.pointerId, e.clientX);
+    drag = activePointers.size === 1;
+});
+
+function endPointer(e){
+    activePointers.delete(e.pointerId);
+    drag = activePointers.size === 1;
+}
+window.addEventListener("pointerup", endPointer);
+window.addEventListener("pointercancel", endPointer);
+window.addEventListener("blur", () => { activePointers.clear(); drag = false; });
 
 window.addEventListener("pointermove",e=>{
 
     mouseX = (e.clientX - w/2) / w
     mouseY = (e.clientY - h/2) / h
 
-    if(!drag)return
+    if(!activePointers.has(e.pointerId)) return
+
+    // Смещение считаем сами: movementX у касаний на iOS бывает нулевым
+    const prevX = activePointers.get(e.pointerId);
+    activePointers.set(e.pointerId, e.clientX);
+
+    if(!drag) return
 
     // УМНОЕ УПРАВЛЕНИЕ:
     // Если это мышь (ПК) — прямое управление (положительный множитель)
     // Если это палец (телефон) — физическая карусель (отрицательный множитель)
     let multiplier = (e.pointerType === "mouse") ? 0.00015 : -0.00015;
     
-    let delta = e.movementX * multiplier;
+    let delta = (e.clientX - prevX) * multiplier;
     vel = Math.min(Math.max(vel + delta, -0.045), 0.045); 
 
 })
 
-let zoom=0.8
+let zoom=0.75
 let camTargetX = 0
 let camTargetY = 0
 let camMoving = false
@@ -1465,10 +2853,7 @@ zoom += e.deltaY * -0.001
 if(!isFinite(zoom)) zoom = 1
 
 zoom = Math.min(Math.max(.5,zoom),2)
-
-container.style.transform =
-`translate(${container._tx}px, ${container._ty}px) scale(${zoom})`
-
+// Масштаб применяет draw(): планеты и орбиты меняются в одном кадре
 })
 
 // === МОБИЛЬНЫЙ ЗУМ (ЩИПОК ДВУМЯ ПАЛЬЦАМИ) ===
@@ -1497,9 +2882,6 @@ window.addEventListener("touchmove", e => {
         zoom = initialZoom * scale;
         
         zoom = Math.min(Math.max(.5, zoom), 2);
-        
-        container.style.transform = 
-        `translate(${container._tx}px, ${container._ty}px) scale(${zoom})`;
     }
 }, { passive: true }); // passive: true немного ускоряет обработку свайпов
 
@@ -1511,43 +2893,67 @@ window.addEventListener("touchend", e => {
 });
 
 
-function draw(){
+const nebula = document.getElementById("nebula");
+let starFrame = 0;
 
-// Вызываем следующий кадр
+// === ОГРАНИЧЕНИЕ FPS ===
+const TARGET_FPS = isMobile ? 30 : 60;
+const FRAME_INTERVAL = 1000 / TARGET_FPS - 2; // допуск на дрожание rAF
+const speedMul = TARGET_FPS === 30 ? 2 : 1;    // компенсация скорости физики
+const camFactor = TARGET_FPS === 30 ? 0.22 : 0.12; // компенсация плавности камеры
+let lastDrawTime = 0;
+let lastHdZoom = 0;
+
+function draw(now){
+
 requestAnimationFrame(draw);
 
+if (document.hidden) return;
 
-galaxyRotation += 0.00015
+// ⏱️ Пропускаем кадр, если не прошло достаточно времени
+if (now - lastDrawTime < FRAME_INTERVAL) return;
+lastDrawTime = now;
 
-dustRotation += 0.00025
+starFrame++;
 
+galaxyRotation += 0.00015 * speedMul
+
+dustRotation += 0.00025 * speedMul
+
+
+if (nebula) nebula.style.transform = `translate(${mouseX * -14}px, ${mouseY * -14}px)`
 
 dustLayer.style.transform = `translate(${mouseX*40}px, ${mouseY*40}px) rotate(${dustRotation}rad)`
 
  
 
-for(let i=0;i<starList.length;i++){
+if (starFrame % 3 === 0) {
+    // Обходим три слоя с разной скоростью параллакса
+    for (const key in starLayers) {
+        const layer = starLayers[key];
+        const parallax = layer.parallax;
 
-let s=starList[i]
+        for (let i = 0; i < layer.stars.length; i++) {
+            let s = layer.stars[i];
 
-s._o += (Math.random()-.5)*.05;
-if (s._o < 0.2) s._o = 0.2;
-else if (s._o > 1) s._o = 1;
+            s._o += (Math.random() - 0.5) * 0.05;
+            if (s._o < s._oMin) s._o = s._oMin;
+            else if (s._o > s._oMax) s._o = s._oMax;
 
+            if (Math.abs((s._lastO || 0) - s._o) > 0.05) {
+                s.setAttribute("opacity", s._o.toFixed(2));
+                s._lastO = s._o;
+            }
 
-if (Math.abs((s._lastO || 0) - s._o) > 0.05) {
-    s.setAttribute("opacity", s._o.toFixed(2));
-    s._lastO = s._o;
-}
-
-// Двигаем звезды только если есть скорость (vel)
-if (Math.abs(vel) > 0.0001) {
-    s._x += vel * 200 * s._parallax;
-    if(s._x > w) s._x = 0;
-    if(s._x < 0) s._x = w;
-    s.setAttribute("cx", s._x);
-}
-
+            // Параллакс: ближние звёзды двигаются быстрее
+            if (Math.abs(vel) > 0.0001) {
+                s._x += vel * 200 * parallax * speedMul;
+                if (s._x > w) s._x = 0;
+                if (s._x < 0) s._x = w;
+                s.setAttribute("cx", s._x);
+            }
+        }
+    }
 }
 
 
@@ -1555,21 +2961,79 @@ for(let i=0;i<planets.length;i++){
 
 let p=planets[i]
 
-p.angle += p.speed + vel
+p.angle += (p.speed + vel) * speedMul
 
 let centerX = p.centerX ?? cx
 let centerY = p.centerY ?? cy
 
-// Вычитаем halfSize сразу, убирая тяжелый двойной translate
-let x = centerX + Math.cos(p.angle)*p.radius - p.halfSize;
-let y = centerY + Math.sin(p.angle)*p.radius - p.halfSize;
+// Вылет групп из центра: радиус и размер растут за ~0.7 с, каждая чуть позже предыдущей
+let grow = 1;
+if (p.flying) {
+    if (p.born === undefined) p.born = now + Math.min(p.index * 18, 300);
+    const t = Math.min(Math.max((now - p.born) / 700, 0), 1);
+    grow = 1 - Math.pow(1 - t, 3);
+    if (t === 1) p.flying = false;
+}
+const orbitR = p.radius * grow;
+const orbitA = p.angle - (1 - grow) * 0.9;
 
-// Обычный translate без 3D, чтобы не было мерцания и лагов на Яндексе
-p.el.style.transform = `translate(${x}px, ${y}px) scale(${p.el._hoverScale})`;
+let x = centerX + Math.cos(orbitA)*orbitR - p.halfSize;
+let y = centerY + Math.sin(orbitA)*orbitR - p.halfSize;
+
+// === CULLING: не трогаем DOM, если планета за экраном ===
+let screenX = (x + p.halfSize - cx) * zoom + cx + container._tx;
+let screenY = (y + p.halfSize - cy) * zoom + cy + container._ty;
+let buffer = p.halfSize * zoom + 120;
+
+if (screenX + buffer < 0 || screenX - buffer > w ||
+    screenY + buffer < 0 || screenY - buffer > h) {
+    p.el._x = x + p.halfSize;
+    p.el._y = y + p.halfSize;
+    continue;
+}
+
+// Найденная группа увеличена в 1.35 раза — масштабом в той же строке, чтобы не съезжала с орбиты
+const planetScale = p.el._hoverScale * (p.el.classList.contains("highlight") ? 1.35 : 1) * (0.25 + 0.75 * grow);
+
+// Освещённая сторона следует за солнцем (шаг около половины градуса)
+if (p.skins && Math.abs(p.angle - p.skinAngle) > 0.01) {
+    p.skinAngle = p.angle;
+    const turn = `rotate(${p.angle + SUN_LIGHT_OFFSET}rad)`;
+    p.skins.forEach(k => k.style.transform = turn);
+}
+p.el.style.transform = `translate(${x}px, ${y}px) scale(${planetScale})`;
 
 p.el._x = x + p.halfSize;
 p.el._y = y + p.halfSize;
 
+}
+
+// === ПОЛЁТ ШАТТЛА «ДОКУМЕНТЫ» ===
+if (docsShuttle && docsShuttle.style.display !== "none" && mode === "directions") {
+    docsShuttle._angle += docsShuttle._speed * speedMul;
+    
+    // Эллиптическая орбита — учитывает ширину и высоту экрана
+    const rx = cx + Math.cos(docsShuttle._angle) * docsShuttle._radiusX;
+const ry = docsShuttle._centerY + Math.sin(docsShuttle._angle) * docsShuttle._radiusY;
+    
+   // Нос по траектории полёта
+const newShip = document.body.classList.contains("new-ship");
+// Новый корабль смотрит точно по касательной к своей вытянутой орбите
+const rotDeg = newShip
+    ? Math.atan2(Math.cos(docsShuttle._angle) * docsShuttle._radiusY, -Math.sin(docsShuttle._angle) * docsShuttle._radiusX) * 180 / Math.PI + 90
+    : (docsShuttle._angle * 180 / Math.PI) + 180;
+    
+    // Шаттл не зумится вместе с галактикой, поэтому виден при любом масштабе
+    {
+        const size = newShip ? 46 : 37;
+docsShuttle.style.transform = 
+    `translate(${rx - size/2}px, ${ry - size/2}px) ` +
+    `scale(${docsShuttle._hoverScale}) ` +
+    `rotate(${rotDeg}deg)`;
+
+// Передаём угол поворота в подпись, чтобы компенсировать вращение
+docsShuttle.style.setProperty("--shuttle-rot", rotDeg + "deg");
+    }
 }
 
 // движение астероидных колец
@@ -1586,18 +3050,19 @@ for(let r of rings){
         py = planetObj._y || planetObj.el._y || 0;
     }
 
-    for(let a of r.asteroids){
-        a.angle += a.speed || 0.005;
+        for(let a of r.asteroids){
+		a.angle += (a.speed || 0.005) * speedMul;
 
         let x = px + Math.cos(a.angle) * a.radius;
         let y = py + Math.sin(a.angle) * a.radius * a.tilt;
 
+        // === CULLING для астероидов ===
+        if (x < -60 || x > w + 60 || y < -60 || y > h + 60) continue;
+
         let offset = a.s ? (a.s / 2) : 1;
         
-        // Обычный translate для плавности сабпикселей
-        a.el.style.transform = `translate(${x - offset}px, ${y - offset}px)`;
+        a.el.style.transform = `translate(${x - offset}px, ${y - offset}px) scale(0.5)`;
         
-        // Кэшируем z-index и обновляем DOM ТОЛЬКО если значение реально изменилось
         let targetZ = Math.sin(a.angle) > 0 ? "15" : "5";
         if (a._currentZ !== targetZ) {
             a.el.style.zIndex = targetZ;
@@ -1613,8 +3078,8 @@ if(camMoving){
     let dx = camTargetX - container._tx;
     let dy = camTargetY - container._ty;
 
-    container._tx += dx * 0.12;
-    container._ty += dy * 0.12;
+    container._tx += dx * camFactor;
+	container._ty += dy * camFactor;
 
     let camSpeed = Math.hypot(dx, dy); 
     let blurAmount = Math.min(camSpeed * 0.015, 4); 
@@ -1645,15 +3110,20 @@ if(camMoving){
 }
 
 
+// Проявляем чёткую копию планет между масштабом 1 и 1.3
+if (zoom !== lastHdZoom) {
+    lastHdZoom = zoom;
+    const t = Math.min(Math.max((zoom - 1) / 0.3, 0), 1);
+    container.style.setProperty("--hd-opacity", (t * t * (3 - 2 * t)).toFixed(3));
+}
+
 let camTransform = `translate(${container._tx}px, ${container._ty}px) scale(${zoom})`;
 
 container.style.transform = camTransform;
 orbitLayer.style.transform = `${camTransform} rotate(${galaxyRotation}rad)`;
 
 
-
-vel*=0.96
-
+vel *= Math.pow(0.96, speedMul)
 
 }
 
@@ -1661,35 +3131,226 @@ vel*=0.96
 function goBack() {
     resetHome();
     searchInput.value = "";
+    searchInput.classList.remove("no-match");
+    searchInput._found = null;
 }
 
 
 
 document.getElementById("distant-sun").onclick = goBack;
 
-draw()
+requestAnimationFrame(draw)
+
+// === ВИДЖЕТ ЧЁТНОСТИ НЕДЕЛИ ===
+
+const SEMESTERS = [
+    { start: "2026-08-31", end: "2027-01-18", label: "1 семестр" }
+    // Когда начнётся 2 семестр, добавьте строку ниже:
+    // { start: "2027-02-08", end: "2027-06-30", label: "2 семестр" }
+];
+
+function updateWeekBadge() {
+    const badge = document.getElementById("week-badge");
+    const labelEl = document.getElementById("week-label");
+    const datesEl = document.getElementById("week-dates");
+
+    if (!badge) return;
+
+    // === НЕОНОВОЕ СВЕЧЕНИЕ ПРИ HOVER / TAP ===
+    if (badge && !badge._neonBound) {
+        badge._neonBound = true;
+        badge.style.pointerEvents = "auto";  // включаем клики
+        badge.style.cursor = "pointer";
+
+        // ПК — при наведении
+        badge.addEventListener("mouseenter", () => badge.classList.add("neon"));
+        badge.addEventListener("mouseleave", () => badge.classList.remove("neon"));
+
+        // Мобильные — при касании: свечение на 2 секунды
+        badge.addEventListener("touchstart", (e) => {
+            e.stopPropagation();
+            badge.classList.add("neon");
+            clearTimeout(badge._neonTimer);
+            badge._neonTimer = setTimeout(() => {
+                badge.classList.remove("neon");
+            }, 2000);
+        }, { passive: true });
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let active = null;
+    for (const sem of SEMESTERS) {
+        const start = new Date(sem.start + "T00:00:00");
+        const end = new Date(sem.end + "T23:59:59");
+        if (today >= start && today <= end) {
+            active = sem;
+            break;
+        }
+    }
+
+    if (!active) {
+        badge.className = "vacation" + (badge.classList.contains("neon") ? " neon" : "");
+        labelEl.textContent = "Каникулы";
+        datesEl.textContent = "";
+        return;
+    }
+
+    const start = new Date(active.start + "T00:00:00");
+    const diffDays = Math.floor((today - start) / 86400000);
+    const weekNumber = Math.floor(diffDays / 7) + 1;
+    const isOdd = weekNumber % 2 === 1;
+
+    const weekStart = new Date(start);
+    weekStart.setDate(start.getDate() + (weekNumber - 1) * 7);
+    const weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekStart.getDate() + 6);
+
+    const fmt = (d) =>
+        String(d.getDate()).padStart(2, "0") + "." +
+        String(d.getMonth() + 1).padStart(2, "0");
+
+    badge.className = (isOdd ? "odd" : "even") + (badge.classList.contains("neon") ? " neon" : "");
+    labelEl.textContent = (isOdd ? "Нечётная неделя" : "Чётная неделя") + " • №" + weekNumber;
+    datesEl.textContent = fmt(weekStart) + " – " + fmt(weekEnd);
+}
+
+updateWeekBadge();
+
+// === АВТОПЕРЕЗАГРУЗКА ПРИ СМЕНЕ ДНЯ ===
+let currentDay = new Date().toDateString();
+
+// Проверка раз в минуту (для активной вкладки)
+setInterval(() => {
+    if (new Date().toDateString() !== currentDay) {
+        location.reload();
+    }
+}, 60000);
+
+// Мгновенная проверка при возврате на вкладку
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        updateWeekBadge();
+        if (new Date().toDateString() !== currentDay) {
+            location.reload();
+        }
+    }
+});
+
+// === ПАДАЮЩИЕ ЗВЁЗДЫ ===
+function spawnShootingStar() {
+    // Направление: 70% влево-вниз, 30% вправо-вниз
+    const goLeft = Math.random() > 0.3;
+    const angleDeg = goLeft
+        ? 130 + (Math.random() - 0.5) * 30    // влево-вниз
+        : 50  + (Math.random() - 0.5) * 30;   // вправо-вниз
+    const angleRad = angleDeg * Math.PI / 180;
+
+    // Стартовая позиция — по всему верху экрана
+    const startX = w * Math.random();
+    const startY = -20;
+
+    // Пролетает примерно 1.5 диагонали экрана
+    const distance = Math.hypot(w, h) * 0.9;
+    const dx = Math.cos(angleRad) * distance;
+    const dy = Math.sin(angleRad) * distance;
+
+    const star = document.createElement("div");
+    star.className = "shooting-star";
+    star.style.left = startX + "px";
+    star.style.top = startY + "px";
+    star.style.setProperty("--sx", dx + "px");
+    star.style.setProperty("--sy", dy + "px");
+    star.style.setProperty("--angle-deg", angleDeg + "deg");
+
+    const duration = 1.4 + Math.random() * 1.2;
+    star.style.animation = `shootingStarFly ${duration}s linear forwards`;
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), duration * 1000 + 200);
+
+    // Следующая звезда через 2–7 секунд
+    const nextDelay = 2000 + Math.random() * 5000;
+    setTimeout(spawnShootingStar, nextDelay);
+}
+
+// Первый запуск через 2 секунды после загрузки
+setTimeout(spawnShootingStar, 2000);
+
+// === КОМЕТА: медленно проходит через экран раз в пару минут ===
+let cometTex = null;
+function makeCometTex() {
+    const W = 560, H = 96, hx = 500, hy = 48; // вдвое крупнее, чем на экране
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const g = c.getContext("2d"), im = g.createImageData(W, H);
+    for (let y = 0, k = 0; y < H; y++) for (let x = 0; x < W; x++, k += 4) {
+        const dx = hx - x, dy = y - hy, r = Math.hypot(dx, dy);
+        const d = Math.min(Math.max(dx / 480, 0), 1);
+        // узкий голубой хвост и широкий бледный, оба сходят на нет
+        const fade = dx > 0 ? Math.pow(1 - d, 1.8) * Math.min(dx / 14, 1) : 0;
+        const ion = fade * Math.exp(-Math.pow(dy / (3 + 5 * d), 2)) * .75;
+        const dust = fade * Math.exp(-Math.pow((dy - 9 * d * d) / (6 + 20 * Math.sqrt(d)), 2)) * .34;
+        const core = Math.exp(-Math.pow(r / 6.5, 2)), glow = Math.exp(-Math.pow(r / 17, 2)) * .5;
+        const a = Math.min(ion + dust + core + glow, 1);
+        const white = Math.min(core * 1.2 + glow * .5 + .25 * (1 - d), 1);
+        im.data[k]     = 135 + 120 * white;
+        im.data[k + 1] = 190 + 65 * white;
+        im.data[k + 2] = 255;
+        im.data[k + 3] = 255 * a;
+    }
+    g.putImageData(im, 0, 0);
+    return `url(${c.toDataURL()})`;
+}
+function spawnComet() {
+    setTimeout(spawnComet, 90000 + Math.random() * 60000);
+    if (document.hidden) return;
+    const right = Math.random() > 0.5;
+    const y0 = h * (0.12 + Math.random() * 0.3), y1 = y0 + h * (0.12 + Math.random() * 0.25);
+    const x0 = right ? -280 : w + 20, x1 = right ? w + 280 : -300;
+    const turn = Math.atan2(y1 - y0, x1 - x0);
+    const comet = document.createElement("div");
+    comet.className = "comet";
+    comet.style.backgroundImage = cometTex || (cometTex = makeCometTex());
+    document.body.appendChild(comet);
+    comet.animate([
+        { transform: `translate(${x0 - 250}px, ${y0 - 24}px) rotate(${turn}rad)`, opacity: 0 },
+        { opacity: .9, offset: .15 },
+        { opacity: .9, offset: .85 },
+        { transform: `translate(${x1 - 250}px, ${y1 - 24}px) rotate(${turn}rad)`, opacity: 0 }
+    ], { duration: 15000, easing: "linear" }).onfinish = () => comet.remove();
+}
+if (FX.comet) setTimeout(spawnComet, 25000);
+
+// === СНЕГ: редкий, в два слоя, на слабых телефонах выключен ===
+if (isNewYear && !(isMobile && isWeakHardware)) {
+    [[26, 1.1, 46, .5], [13, 1.9, 30, .75]].forEach(([count, size, seconds, alpha]) => {
+        const c = document.createElement("canvas");
+        const k = 2; // запас чёткости
+        c.width = c.height = 420 * k;
+        const g = c.getContext("2d");
+        for (let i = 0; i < count * (isMobile ? 0.8 : 0.6); i++) {
+            const r = size * (0.7 + Math.random() * 0.7) * k;
+            const x = r * 3 + Math.random() * (c.width - r * 6), y = r * 3 + Math.random() * (c.height - r * 6);
+            const f = g.createRadialGradient(x, y, 0, x, y, r * 2.4);
+            f.addColorStop(0, `rgba(255,255,255,${alpha})`);
+            f.addColorStop(.35, `rgba(240,247,255,${alpha * .7})`);
+            f.addColorStop(1, "rgba(220,235,255,0)");
+            g.fillStyle = f;
+            g.fillRect(x - r * 3, y - r * 3, r * 6, r * 6);
+        }
+        const layer = document.createElement("div");
+        layer.className = "snow";
+        layer.style.backgroundImage = `url(${c.toDataURL()})`;
+        layer.style.backgroundSize = "420px 420px";
+        layer.style.animationDuration = seconds + "s";
+        document.body.appendChild(layer);
+    });
+}
 
 </script>
-
-
-
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=107728572', 'ym');
-
-    ym(107728572, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/107728572" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-
-
-
-
 
 
 
